@@ -3,13 +3,20 @@ const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
 const cors = require("cors");
 const dotenv = require("dotenv");
+
+
+// Updated model paths
 const Contact = require("./models/contact");
 const Volunteer = require("./models/volunteer");
 
 dotenv.config();
 
+
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Serve static files from public directory
+app.use(express.static(__dirname + '/public'));
 
 // Middleware
 app.use(cors());
@@ -36,6 +43,12 @@ mongoose.connection.on('error', (err) => {
 
 mongoose.connection.on('disconnected', () => {
   console.log('📴 Mongoose disconnected');
+});
+
+// Serve index.html at root
+const path = require('path');
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // Routes
@@ -147,4 +160,5 @@ app.get("/api/volunteers", async (req, res) => {
 // Start Server
 app.listen(PORT, () => {
   console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log('🌐 Static files served from /public');
 });
