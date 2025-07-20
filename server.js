@@ -4,6 +4,7 @@ const bodyParser = require("body-parser");
 const cors = require("cors");
 const dotenv = require("dotenv");
 const Contact = require("./models/contact");
+const Volunteer = require("./models/volunteer");
 
 dotenv.config();
 
@@ -85,6 +86,60 @@ app.get("/api/contacts", async (req, res) => {
     res.status(200).json(contacts);
   } catch (err) {
     console.error("❌ Error fetching contacts:", err);
+    res.status(500).json({ error: "Server error" });
+  }
+});
+
+// Volunteer Routes
+app.post("/api/volunteer", async (req, res) => {
+  try {
+    console.log("👥 Received volunteer request body:", req.body);
+    
+    const { name, email, number, address, about, skills, message } = req.body;
+    
+    // Basic validation - only name and email are required
+    if (!name || !email) {
+      console.log("❌ Validation failed - name and email are required");
+      return res.status(400).json({ error: "Name and email are required" });
+    }
+
+    console.log("✅ Volunteer validation passed, creating new volunteer...");
+    
+    const newVolunteer = new Volunteer({
+      name,
+      email,
+      number,
+      address,
+      about,
+      skills,
+      message,
+    });
+
+    console.log("💾 Saving volunteer:", newVolunteer);
+    
+    const savedVolunteer = await newVolunteer.save();
+    
+    console.log("✅ Volunteer saved successfully:", savedVolunteer);
+    console.log("📂 Saved to collection:", newVolunteer.constructor.collection.name);
+    
+    res.status(200).json({ 
+      message: "Volunteer form submitted successfully!",
+      id: savedVolunteer._id 
+    });
+  } catch (err) {
+    console.error("❌ Error saving volunteer:", err);
+    res.status(500).json({ error: "Server error", details: err.message });
+  }
+});
+
+// Add a route to fetch all volunteers for debugging
+app.get("/api/volunteers", async (req, res) => {
+  try {
+    const volunteers = await Volunteer.find();
+    console.log(`👥 Found ${volunteers.length} volunteers in database`);
+    res.status(200).json(volunteers);
+  } catch (err) {
+    console.error("❌ Error fetching volunteers:", err);
     res.status(500).json({ error: "Server error" });
   }
 });

@@ -293,7 +293,7 @@
   <!-- Scripts -->
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-  <script>
+  <!-- <script>
     $('#volunteer-form').on('submit', function (e) {
   e.preventDefault();
 
@@ -303,12 +303,12 @@
     number: $('#number').val(),
     skills: $('#skills').val(),
     address: $('#address').val(),
-    data1: $('#data1').val(),
-    data2: $('#data2').val()
+    about: $('#data1').val(),
+    message: $('#data2').val()
   };
 
   $.ajax({
-    url: 'http://localhost:3000/submit-form',
+    url: 'http://localhost:3000/api/volunteer',
     method: 'POST',
     data: JSON.stringify(data),
     contentType: 'application/json',
@@ -316,11 +316,12 @@
       alert('Your form has been submitted successfully!');
     },
     error: function (err) {
+      console.error('Error submitting form:', err);
       alert('There was an error submitting the form.');
     }
   });
 });
-  </script>
+  </script> -->
 
   
 
