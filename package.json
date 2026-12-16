@@ -1,20 +1,23 @@
 {
   "name": "ngo-website",
   "version": "1.0.0",
-  "main": "server.js",
+  "description": "Website for Pasaydan Seva Prakalp with volunteer and contact forms backed by MySQL, and an admin page.",
+  "main": "models/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "node models/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "body-parser": "^2.2.0",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
-    "dotenv": "^17.2.0",
+    "dotenv": "^17.4.2",
     "express": "^5.1.0",
-    "mongoose": "^8.16.4"
-  },
-  "description": ""
+    "express-rate-limit": "^8.7.5",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.4"
+  }
 }

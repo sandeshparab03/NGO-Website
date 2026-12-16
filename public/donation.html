@@ -1,197 +1,258 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <!-- Required meta tags -->
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
+  <title>Become a Volunteer | Pasaydan Seva Prakalp</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Join the volunteers of Pasaydan Seva Prakalp in Beed, Maharashtra. 
+  Share your time and skills with orphaned and underprivileged children.">
+  <!-- Favicon-->
+  <link rel="shortcut icon" href="images/logo11.jpg">
 
-  <!--FONT AWESOME-->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <script src='https://kit.fontawesome.com/a076d05399.js'></script>
-  <link rel="shortcut icon" href="images/logo.png">
-
-  <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
-    integrity="sha384-HSMxcRTRxnN+Bdg0JdbxYKrThecOKuH5zCYotlSAcp1+c8xmyTe9GYg1l9a69psu" crossorigin="anonymous">
-  <link rel="preconnect" href="https://fonts.gstatic.com">
-  <link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&display=swap" rel="stylesheet">
-
-  <!--PLUGIN-->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
-
-  <title>DONATIONS</title>
-  <link rel="stylesheet" href="css/donation.css">
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Kanit:wght@300;400&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+  <style>body{font-family:'Kanit',sans-serif}</style>
+
+  <style>
+  body{font-family:'Kanit',sans-serif}
+  /* donation page only */
+  .bank{margin:0}
+  .bank .row-b{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.08);text-align:left}
+  .bank .row-b:last-child{border-bottom:0}
+  .bank dt{font-weight:400;font-size:13px;color:var(--psp-muted);text-transform:uppercase;letter-spacing:.5px}
+  .bank dd{margin:2px 0 0;font-size:18px;font-weight:600;color:var(--psp-text);word-break:break-all}
+  .copy{flex:none;border:2px solid var(--psp-blue);background:transparent;color:var(--psp-text);border-radius:20px;padding:5px 14px;font-weight:600;font-size:13px;cursor:pointer}
+  .copy:hover,.copy.done{background:var(--psp-blue);color:#fff}
+  .test-banner{margin-bottom:10px;padding:10px 14px;border-radius:10px;background:#fff3cd;color:#664d03;font-size:14px;text-align:left}
+  .side-panel p.fine{font-size:14px;opacity:.9;text-align:left;margin-top:18px}
+  .side-panel a{color:#ffd166}
+</style>
+
 
 </head>
-
-
 <body>
 
-  <nav class="navbar navbar-default navbar-fixed-top" style="background-color: #2a2a72; background-image: linear-gradient(315deg, #2a2a72 0%, #009ffd 74%); padding-top:15px; padding-bottom:15px;">
-  <div class="container-fluid">
-    <div class="navbar-header" style="display: flex; align-items: center;">
-      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>     
-      </button>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-default navbar-fixed-top" 
+  style="background-image: linear-gradient(315deg, #2a2a72 0%, #009ffd 74%); padding:15px 0;">
 
-      <!-- Logo -->
-      <a class="navbar-brand" href="#">
-        <img src="images/logo11.jpg" height="60px" style="border-radius: 50%; display: inline-block;">
-      </a>
+    <div class="container-fluid">
 
-      <!-- Title Next to Logo -->
-      <span style="
-        color: white;
-        font-weight: bold;
-        font-size: 22px;
-        margin-left: 10px;
-        padding-top: 0px;
-        padding-bottom: 2px;
-        font-family: 'Quicksand', sans-serif;
-        display: inline-block;
-      ">
-        Pasaydan Seva<br> Prakalp
-      </span>
-    </div>
+      <!--Logo + Name of NGO-->
+      <div class="navbar-header" style="display:flex;align-items:center;">
 
-    <!-- Navigation Items -->
-    <div class="collapse navbar-collapse navbar-right" id="myNavbar">
-      <ul class="nav navbar-nav navbar-right">
-        <li><a href="index.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 250; padding: 15px;"><b>HOME</b></a></li>
-        <li><a href="aboutus.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 250; padding: 15px;"><b>ABOUT US</b></a></li>
-        <li><a href="volunteers.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 250; padding: 15px;"><b>VOLUNTEERS</b></a></li>
-        
-        <li class="dropdown">
-          <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 250; padding: 15px;"><b>GALLERY</b><span class="caret"></span></a>
-          <ul class="dropdown-menu" style="background: linear-gradient(315deg, #2a2a72 0%, #009ffd 74%);">
-            <li><a href="photos.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; padding: 5px 50px;"><b>PHOTOS</b></a></li>
-            <li><a href="videos.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; padding: 5px 50px;"><b>VIDEOS</b></a></li>
-          </ul>
-        </li>
+        <a class="navbar-brand" href="index.html" style="display:flex;align-items:center;">
+          <img src="images/logo11.jpg" height="60" alt="PSP logo" style="border-radius:50%;margin-right:10px;">
+          <span style="color:#fff;font-weight:bold;font-size:22px;font-family:'Quicksand',sans-serif;line-height:1.2;">
+            Pasaydan Seva<br>Prakalp</span>
+        </a>
 
-        <li class="dropdown">
-          <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; font-weight: 250; padding: 15px;"><b>WHAT WE DO?</b><span class="caret"></span></a>
-          <ul class="dropdown-menu" style="background: linear-gradient(315deg, #2a2a72 0%, #009ffd 74%);">
-            <li><a href="events.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; padding: 5px 50px;"><b>EVENTS</b></a></li>
-            <li><a href="projects.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; padding: 5px 50px;"><b>PROJECTS</b></a></li>
-            <li><a href="corona.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; padding: 5px 50px;"><b>COVID 19</b></a></li>
-          </ul>
-        </li>
-
-        <li><a href="contactus.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; padding: 15px;"><b>CONTACT US</b></a></li>
-        <li><a href="donation.html" style="color:white; font-family: 'Quicksand', sans-serif; font-size: 18px; padding: 15px 35px 15px 15px;"><b>DONATE</b></a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
-    <img class="img-responsive visible-md" src="images/donate.png">
-    <img id="lg" class="img-responsive visible-lg" src="images/donate.png" alt="" style="width: 100%;">
-    <img id="sm" class="img-responsive visible-sm" src="images/donate.png" alt="">
-    <img id="xs" class="img-responsive visible-xs" src="images/donate.png" alt="">
-
-    <div class="div1">
-      <h1 class="head1">PSP – ALL INDIA Certified NGO</h1>
-      <p>DONATE ONLINE – Your donation help us to Feed Hungry Children, Provide Free Education and Scholarships, Keep
-        India Clean and Green.
-      </p>
-    </div>
-
-
-    <h1 class="head2">BANK ACCOUNT DETAILS</h1>
-    <section class="container">
-      <div class="row">
-        <div class="col-md-4 col-sm-6"></div>
-        <div class="col-md-4 col-sm-6">
-          <img class="img-responsive img-rounded" src="images\SBI.png">
-        </div>
-        <div class="col-md-4 col-sm-6"></div>
       </div>
-    </section>
 
-    <div id="account" class="container">
-      <div class="row">
+      <!--This div contains all your navigation links.-->
+      <div class="collapse navbar-collapse" id="myNavbar">
         
-        <div class="col-md-6">
-          <h3>Account Name: Shree Guru Jambeshwar Sewa Sansthan <br>
+        <ul class="nav navbar-nav navbar-right">
+          <!--Home, About Us, Volunteers link-->
+          <li><a href="index.html" style="color:#fff"><b>HOME</b></a></li>
+          <li><a href="aboutus.html" style="color:#fff"><b>ABOUT US</b></a></li>
+          <li><a href="volunteers.html" style="color:#fff"><b>VOLUNTEERS</b></a></li>
 
-            Account Number: 023501002043 <br>
+          <!--Dropdown1- Gallery--> 
+          <li class="dropdown">
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:#fff"><b>GALLERY</b> 
+             <span class="caret"></span>
+            </a>
+            <!--Dropdown submenu-->
+            <ul class="dropdown-menu">
+              <li><a href="photos.html">PHOTOS</a></li>
+              <li><a href="videos.html">VIDEOS</a></li>
+            </ul>
+          </li>
 
-            IFSC Code: ICIC0000235 <br>
-
-            Bank Name: ICICI Bank Ltd. <br>
-
-            Account type: Saving <br>
-          </h3>
-        </div>
-        <div class="col-md-6">
-          <img src="images\QR.png" height="550px" width="300" style="padding-top: 15%;">
-        </div>
+          <!--Dropdown2 - Dropdown menu – What We Do?--> 
+          <li class="dropdown">
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:#fff"><b>WHAT WE DO?</b>
+               <span class="caret"></span>
+            </a>
+            <!--Dropdown submenu-->
+            <ul class="dropdown-menu">
+              <li><a href="events.html">EVENTS</a></li>
+              <li><a href="projects.html">PROJECTS</a></li>
+              <li><a href="corona.html">COVID-19</a></li>
+            </ul>
+          </li>
+          
+          <!--Contact Us, Donate Link-->
+          <li><a href="contactus.html" style="color:#fff"><b>CONTACT US</b></a></li>
+          <li><a href="donation.html" style="color:#fff"><b>DONATE</b></a></li>
+        </ul>
       </div>
     </div>
+  </nav>
 
-    <h3 style="color: blue; font-family: Georgia, 'Times New Roman', Times, serif;">OR</h3>
+  <!-- Hero (same structure as index.html) -->
+  <header class="hero-x" style="margin-top:-90px;padding-top:190px;">
+    <div class="container">
+      <h1>Give a little time and become a<br>
+        <span class="typed" data-words="Friend|Teacher|Mentor|Helper|Hero"></span></h1>
+      <p class="lead">Join the volunteers who stand beside the children of Pasaydan Seva Prakalp every day.</p>
+       <a href="#donate-form" class="btn-psp">Donate Now</a>
+      <a href="volunteers.html" class="btn-psp outline">Meet Our Volunteers</a>
+    </div>
+  </header>
 
-    <br><br>   <br><br>
-    <form><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_Go3nufVrD1W0GZ" async> </script> </form>
-    <br><br>   <br><br>
-    <h4 class="quote">The measure of life is not its duration, but its donation.</h4>
-    <h6 class="quote-name">~ Peter Marshall</h6>
+  <!-- Bank details -->
+  <section class="section-x" id="donate-form">
+    <div class="container">
+      <h2 class="title-x reveal">Donate by Bank Transfer or UPI</h2>
+      <p class="sub-x reveal">Use any UPI app, net banking, NEFT or IMPS. Then email us your receipt so we can thank you</p>
+      <div class="row eq">
 
-
-    <!-- Site footer -->
-    <footer class="site-footer">
-      <div class="container">
-
-          <div class="grid-container">
-              <div class="grid-item">
-
-                  <img src="images/logo11.jpg" class="logo-img" style="border-radius: 50%;">
-
-              </div>
-
-              <div class="grid-item inner-grid-container">
-
-                <div class="grid-item"><a href="index.html">Home</a></div>
-                <div class="grid-item"><a href="projects.html">Our Projects</a></div>
-                <div class="grid-item"><a href="http://sgjss.co.in/">Sgjss.co.in</a></div><br>
-                <div class="grid-item"><a href="privacy.html">Privacy Policy</a></div>
-                <div class="grid-item"><a href="volunteersForm.html">Join Us</a></div>
-                <div class="grid-item"><a href="contactus.html">Contact Us</a></div>
-            </div>
-
-               <div class="grid-item">
-              <div class="social-buttons" style="float:left;">
-  <a href="https://www.instagram.com/pasaydan_anath_ashram/" target="_blank">
-    <img src="images\instagram.jpg" alt="Instagram" style="height: 35px; width: 35px; margin-right: 10px;">
-  </a>
-
-  <a href="https://www.facebook.com/Pasaydansevaprakalp/" target="_blank">
-    <img src="images\facebook.png" alt="Facebook" style="height: 35px; width: 35px; margin-right: 10px;">
-  </a>
-
-  <a href="https://api.whatsapp.com/send/?phone=9765335758" target="_blank">
-    <img src="images\whatsapp.png" alt="WhatsApp" style="height: 35px; width: 35px; margin-right: 10px;">
-  </a>
-</div>
-          </div>  
+        <div class="col-md-5 reveal">
+          <div class="side-panel">
+            <h3 style="text-align:left">Where your money goes</h3>
+            <ul class="tick-list light">
+              <li style="text-align:left">Three full meals a day for 80+ children</li>
+              <li style="text-align:left">School fees, books and uniforms</li>
+              <li style="text-align:left">Hygiene kits and health check-ups</li>
+              <li style="text-align:left">A safer, permanent home</li>
+            </ul>
+            <p class="fine"><i class="fa-solid fa-envelope"></i> After paying, email your transaction id to
+              <a href="mailto:pasaydanseva@gmail.com">pasaydanseva@gmail.com</a> or call <a href="tel:+919765335758">+91 97653 35758</a>.</p>
           </div>
-          <hr>
+        </div>
 
-          <p style="text-align: center;">Copyright © 2021 PSP | All rights reserved</p>
+        <div class="col-md-7 reveal">
+          <div class="form-card">
+            <div class="test-banner" style="display:block"><b>Demo details.</b> These are sample values for an educational project. Do not send money to them.</div>
+            <dl class="bank" id="bank"></dl>
+          </div>
+        </div>
 
       </div>
+    </div>
+  </section>
+
+
+  <!-- Footer (identical to index.html) -->
+  <footer class="psp-footer">
+    <div class="container">
+      <div class="row">
+
+        <!--There ar 4 main div-->
+        <!--Div 1-->
+        <div class="col-md-4 pf-col">
+          <a href="index.html" class="pf-brand">
+            <img src="images/logo11.jpg" alt="PSP logo">
+            <span>Pasaydan Seva<br>Prakalp</span>
+          </a>
+
+          <p class="pf-about">Empowering rural communities in Beed, Maharashtra through education, healthcare, 
+            agriculture and environment programmes.</p>
+
+          <div class="pf-social">
+            <a href="https://www.instagram.com/pasaydan_anath_ashram/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/Pasaydansevaprakalp/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.5v3.3h2.9V22h3.1z"/></svg>
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=919765335758" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.400-1.300-3.400-2.900-.3-.4.3-.4.8-1.400.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.8-1 1.600-1 2.600s.7 2 .8 2.100c.1.1 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.200.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200-.1-.1-.2-.2-.5-.3z"/></svg>
+            </a>
+          </div>
+        </div>
+ 
+        <!--Div 2-->
+        <div class="col-md-2 pf-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="projects.html">Our Projects</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="photos.html">Gallery</a></li>
+          </ul>
+        </div>
+ 
+        <!--Div 3-->
+        <div class="col-md-2 pf-col">
+          <h5>Get Involved</h5>
+          <ul>
+            <li><a href="donation.html">Donate</a></li>
+            <li><a href="volunteersForm.html">Join Us</a></li>
+            <li><a href="volunteers.html">Our Volunteers</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+ 
+        <!--Div 4-->
+        <div class="col-md-4 pf-col">
+          <h5>Contact</h5>
+          <ul class="pf-contact">
+            <li>
+              <i class="fa fa-map-marker-alt"></i>
+              <span>Beed-Parli National Highway, Lakshiman Nagar, Tanda, Dhekan Moha, Maharashtra 431122</span>
+            </li>
+            <li>
+              <i class="fa fa-phone"></i>
+              <a href="tel:+919765335758">+91 97653 35758</a>
+            </li>
+            <li>
+              <i class="fa fa-envelope"></i>
+              <a href="mailto:pasaydanseva@gmail.com">pasaydanseva@gmail.com</a>
+            </li>
+          </ul>
+          
+          <a href="donation.html" class="pf-cta">Donate Now</a>
+        </div>
+
+      </div>
+ 
+      <div class="pf-bottom">
+        <span>&copy; <span id="pf-year">2025</span> Pasaydan Seva Prakalp. All rights reserved.</span>
+      </div>
+    </div>
+    <script>
+      document.getElementById('pf-year').textContent = new Date().getFullYear();
+    </script>
   </footer>
 
+  <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="js/enhancements.js" defer></script>
+  <script>
+    // Sample values for a student project. Replace with the real account before going live.
+    var BANK = [
+      ['Account name', 'Pasaydan Seva Prakalp (SAMPLE)'],
+      ['Account number', '0000 0000 0000'],
+      ['IFSC code', 'SAMP0000001'],
+      ['Bank and branch', 'Sample Bank, Beed Branch'],
+      ['UPI id', 'sample@upi']
+    ];
+    document.addEventListener('DOMContentLoaded', function () {
+      var box = document.getElementById('bank');
+      BANK.forEach(function (r) {
+        var row = document.createElement('div'); row.className = 'row-b';
+        var info = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+        dt.textContent = r[0]; dd.textContent = r[1]; info.appendChild(dt); info.appendChild(dd);
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'Copy';
+        btn.setAttribute('aria-label', 'Copy ' + r[0]);
+        btn.addEventListener('click', function () {
+          var text = r[1].replace(/ /g, '');
+          var ok = function () { btn.textContent = 'Copied'; btn.classList.add('done'); setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1500); };
+          if (navigator.clipboard) navigator.clipboard.writeText(r[0] === 'Account number' ? text : r[1]).then(ok, function () { });
+        });
+        row.appendChild(info); row.appendChild(btn); box.appendChild(row);
+      });
+    });
+  </script>
 
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"
-    integrity="sha384-aJ21OjlMXNL5UyIl/XNwTMqvzeRMZH2w8c5cRVpzpU8Y5bApTppSuUkhZXN0VxHd"
-    crossorigin="anonymous"></script>
-
+  
 </body>
-
 </html>

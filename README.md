@@ -1,56 +1,153 @@
-# Pasaydan Seva Prakalp NGO Website
-
-This is a full-featured website for the Pasaydan Seva Prakalp (PSP) NGO, designed to showcase the organization's mission, projects, events, and facilitate community engagement through donations and volunteer signups.
-
+# Pasaydan Seva Prakalp - NGO Website
+ 
+A full-stack website for **Pasaydan Seva Prakalp**, an NGO in Beed, Maharashtra that cares for orphaned and underprivileged children. Visitors can learn about the work, apply to volunteer, send a message, and see donation details. Staff manage submissions from a password-protected admin page.
+ 
 ## Features
-
-- **Responsive Website**: Built with Bootstrap for mobile and desktop compatibility.
-- **Modern UI**: Uses Google Fonts, Font Awesome icons, and custom CSS for a clean, modern look.
-- **Dynamic Forms**: Contact and Volunteer forms send data to a Node.js/Express backend and store it in MongoDB.
-- **Photo & Video Gallery**: Showcases the NGO's activities and events.
-- **Donation Page**: Provides bank details, QR code, and Razorpay integration for online donations.
-- **COVID-19 Awareness**: Dedicated section for pandemic relief efforts.
-- **Project & Event Highlights**: Details on ongoing and past projects/events.
-- **Social Media Integration**: Links to Instagram, Facebook, and WhatsApp.
-- **Privacy Policy**: Transparent data handling and privacy information.
-
-## How It Works
-
-- **Frontend**: HTML, CSS, Bootstrap, and JavaScript for interactive and responsive pages.
-- **Backend**: Node.js with Express handles form submissions and API endpoints.
-- **Database**: MongoDB stores contact and volunteer form submissions.
-- **Deployment**: Can be run locally or deployed to a server. Environment variables (like `MONGO_URI`) are used for configuration.
-
-## Getting Started
-
-1. **Clone the repository** and install dependencies:
-   ```bash
-   npm install
-   ```
-2. **Set up MongoDB** and create a `.env` file with your `MONGO_URI`.
-3. **Start the server:**
-   ```bash
-   npm start
-   ```
-4. **Open the website** in your browser at `http://localhost:3000` (or the port you set).
-
-## Folder Structure
-- `index.html` - Home page
-- `aboutus.html` - About the NGO
-- `volunteers.html` - Volunteer showcase
-- `volunteersForm.html` - Volunteer signup form
-- `contactus.html` - Contact form and map
-- `donation.html` - Donation options
-- `photos.html`, `videos.html` - Gallery
-- `projects.html`, `events.html`, `corona.html` - Project/event details
-- `models/` - Mongoose schemas for MongoDB
-- `server.js` - Express backend
-- `style.css`, `home.css`, etc. - Stylesheets
-
-## Customization
-- Update images in the `images/` folder.
-- Edit HTML files for content changes.
-- Update backend logic in `server.js` and models as needed.
-
-## License
-This project is for educational and non-profit use. Please contact the NGO for commercial or redistribution permissions.
+ 
+**Public site**
+- 11 responsive pages: home, about us, projects, events, photos, videos, Corona relief, volunteers, contact, donation and privacy policy
+- Volunteer application form and contact form, saved to MySQL
+- Client-side and server-side validation with clear success and error messages
+- Donation page with bank details (sample values, for demonstration only)
+ 
+**Admin dashboard** (`/admin.html`)
+- Secure login using a JWT stored in an httpOnly cookie
+- Volunteers and Messages tabs, newest first
+- Search across all columns, "Hide handled" filter, CSV export
+- Mark entries as handled or pending, and delete entries with a confirmation prompt
+ 
+## Tech stack
+ 
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, Bootstrap 3, JavaScript (ES6) |
+| Backend | Node.js, Express 5 |
+| Database | MySQL 8 (`mysql2`) |
+| Security | bcryptjs, jsonwebtoken, cookie-parser, express-rate-limit, cors |
+| Config | dotenv |
+ 
+## Project structure
+ 
+```
+NGO Website/
+|-- models/
+|   |-- server.js        Express app: routes, validation, admin auth
+|   `-- db.js            MySQL connection pool
+|-- public/              Static site served by Express
+|   |-- *.html           Site pages and admin.html
+|   |-- css/             style.css, enhancements.css
+|   `-- js/              enhancements.js
+|-- .env                 Local settings (not committed)
+|-- package.json
+`-- README.md
+```
+ 
+## Getting started
+ 
+### Prerequisites
+- Node.js 18 or later
+- MySQL 8 or later
+ 
+### 1. Install
+```bash
+git clone <your-repo-url>
+cd "NGO Website"
+npm install
+```
+ 
+### 2. Create the database
+Run this in MySQL Workbench or the `mysql` client:
+ 
+```sql
+CREATE DATABASE IF NOT EXISTS psp CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE psp;
+ 
+CREATE TABLE IF NOT EXISTS volunteers (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name       VARCHAR(80)  NOT NULL,
+  email      VARCHAR(120) NOT NULL,
+  number     VARCHAR(15)  NOT NULL,
+  address    VARCHAR(200) NOT NULL,
+  about      TEXT         NOT NULL,
+  skills     VARCHAR(255) NOT NULL,
+  message    TEXT         NOT NULL,
+  handled    TINYINT(1)   NOT NULL DEFAULT 0,
+  created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_email (email)
+);
+ 
+CREATE TABLE IF NOT EXISTS contacts (
+  id         INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  first_name VARCHAR(60)  NOT NULL,
+  last_name  VARCHAR(60)  NOT NULL,
+  email      VARCHAR(120) NOT NULL,
+  number     VARCHAR(15)  NOT NULL,
+  message    TEXT         NOT NULL,
+  handled    TINYINT(1)   NOT NULL DEFAULT 0,
+  created_at TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_contact_email (email)
+);
+```
+ 
+### 3. Configure the environment
+Create a `.env` file in the project root:
+ 
+```
+PORT=3000
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=psp
+ADMIN_USER=admin
+ADMIN_PASSWORD_HASH='paste_bcrypt_hash_here'
+JWT_SECRET=paste_random_secret_here
+```
+ 
+Generate the admin password hash and the secret:
+ 
+```bash
+node -e "console.log(require('bcryptjs').hashSync(process.argv[1], 10))" "YourAdminPassword"
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+ 
+Keep the single quotes around the hash, because it contains `$` characters. Log in with the plain password, never the hash.
+ 
+### 4. Run
+```bash
+npm start
+```
+ 
+Open `http://localhost:3000` for the site and `http://localhost:3000/admin.html` for the admin page.
+ 
+## API
+ 
+| Method | Endpoint | Access | Purpose |
+|---|---|---|---|
+| POST | `/api/volunteer` | Public | Submit a volunteer application |
+| POST | `/api/contact` | Public | Send a contact message |
+| POST | `/api/admin/login` | Public | Log in, sets the auth cookie |
+| POST | `/api/admin/logout` | Public | Clear the auth cookie |
+| GET | `/api/admin/me` | Admin | Check the login status |
+| GET | `/api/admin/volunteers` | Admin | List volunteer applications |
+| GET | `/api/admin/contacts` | Admin | List contact messages |
+| PATCH | `/api/admin/:table/:id` | Admin | Mark an entry handled or pending |
+| DELETE | `/api/admin/:table/:id` | Admin | Delete an entry |
+ 
+## Security
+ 
+- **SQL injection:** every query uses parameterized placeholders, and the table name for admin actions comes from a fixed allow-list
+- **Authentication:** bcrypt-hashed admin password, JWT in an httpOnly, SameSite=Strict cookie that expires after 8 hours
+- **Abuse protection:** rate limits on the forms and on admin login, plus a 20 KB request body limit
+- **Validation:** all form rules are enforced again on the server, so direct requests can't save incomplete data
+- **XSS:** the admin page writes submitted text with `textContent`, so it can never run as HTML
+- **CSV export:** cells starting with `=`, `+`, `-` or `@` are escaped to stop spreadsheet formula injection
+- **Secrets:** stored in `.env`, which is excluded from git
+ 
+## Notes
+ 
+- The donation page shows **sample bank details for demonstration only**. No payment gateway is integrated.
+- `allowPublicKeyRetrieval: true` in `models/db.js` is for local development. Use TLS (`ssl` option) with a hosted MySQL server.
+ 
+## Author
+ 
+Sandesh Parab

@@ -1,190 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>COVID-19 | SGJSS</title>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="images/logo11.jpg" />
+  <meta charset="UTF-8">
+  <title>COVID-19 Response | Pasaydan Seva Prakalp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Pasaydan Seva Prakalp responded to COVID-19 with free masks, awareness programmes and campaigns against misinformation.">
+  <link rel="shortcut icon" href="images/logo11.jpg">
 
-  <!-- Bootstrap 3.4 -->
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
-
-  <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
-  <!-- Custom CSS -->
-  <link rel="stylesheet" href="css/style.css" />
-
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fredoka+One&family=Kanit:wght@300&display=swap" rel="stylesheet">
-
-  <style>
-    h1, h2, h3, h4, h5, h6 {
-      color: #2c3145;
-    }
-
-    .section_all {
-      padding-top: 80px;
-      padding-bottom: 80px;
-      min-height: 100vh;
-      background-color: #eaeaf0;
-    }
-
-    .section-title {
-      font-weight: 700;
-      text-transform: capitalize;
-      letter-spacing: 1px;
-    }
-
-    .about_icon i {
-      font-size: 22px;
-      height: 65px;
-      width: 65px;
-      line-height: 65px;
-      display: inline-block;
-      background: #fff;
-      border-radius: 35px;
-      color: blue;
-      box-shadow: 0 8px 20px -2px rgba(158, 152, 153, 0.5);
-    }
-
-    .about_heading {
-      max-width: 450px;
-      font-size: 24px;
-    }
-
-    .about_content_box_all {
-      padding: 28px;
-    }
-
-    .img_about img {
-      border-radius: 10px;
-      width: 100%;
-      height: auto;
-    }
-
-    @media (max-width: 768px) {
-      .img_about {
-        text-align: center;
-        margin-top: 20px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Kanit:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+  <style>body{font-family:'Kanit',sans-serif}</style>
 </head>
+<body>
 
-<body style="background-color: #eaeaf0;">
-  <!-- Navbar -->
-  <nav class="navbar navbar-default navbar-fixed-top" style="background-image: linear-gradient(315deg, #2a2a72 0%, #009ffd 74%); padding: 15px 0;">
+  <!-- Navigation (identical to index.html) -->
+  <nav class="navbar navbar-default navbar-fixed-top" style="background-image: linear-gradient(315deg, #2a2a72 0%, #009ffd 74%); padding:15px 0;">
     <div class="container-fluid">
-      <div class="navbar-header">
-        <a class="navbar-brand" href="#"><img src="images/logo11.jpg" height="50" style="border-radius: 50%;" /></a>
-        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+      <div class="navbar-header" style="display:flex;align-items:center;">
+        <a class="navbar-brand" href="index.html" style="display:flex;align-items:center;">
+          <img src="images/logo11.jpg" height="60" alt="PSP logo" style="border-radius:50%;margin-right:10px;">
+          <span style="color:#fff;font-weight:bold;font-size:22px;font-family:'Quicksand',sans-serif;line-height:1.2;">Pasaydan Seva<br>Prakalp</span>
+        </a>
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar" aria-label="Menu">
           <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
         </button>
       </div>
       <div class="collapse navbar-collapse" id="myNavbar">
         <ul class="nav navbar-nav navbar-right">
-          <li><a href="index.html" style="color:white;"><b>HOME</b></a></li>
-          <li><a href="aboutus.html" style="color:white;"><b>ABOUT US</b></a></li>
-          <li><a href="volunteers.html" style="color:white;"><b>VOLUNTEERS</b></a></li>
+          <li><a href="index.html" style="color:#fff"><b>HOME</b></a></li>
+          <li><a href="aboutus.html" style="color:#fff"><b>ABOUT US</b></a></li>
+          <li><a href="volunteers.html" style="color:#fff"><b>VOLUNTEERS</b></a></li>
           <li class="dropdown">
-            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:white;"><b>GALLERY</b> <span class="caret"></span></a>
-            <ul class="dropdown-menu">
-              <li><a href="photos.html">PHOTOS</a></li>
-              <li><a href="videos.html">VIDEOS</a></li>
-            </ul>
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:#fff"><b>GALLERY</b> <span class="caret"></span></a>
+            <ul class="dropdown-menu"><li><a href="photos.html">PHOTOS</a></li><li><a href="videos.html">VIDEOS</a></li></ul>
           </li>
           <li class="dropdown">
-            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:white;"><b>WHAT WE DO?</b> <span class="caret"></span></a>
-            <ul class="dropdown-menu">
-              <li><a href="events.html">EVENTS</a></li>
-              <li><a href="projects.html">PROJECTS</a></li>
-              <li><a href="corona.html">COVID 19</a></li>
-            </ul>
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:#fff"><b>WHAT WE DO?</b> <span class="caret"></span></a>
+            <ul class="dropdown-menu"><li><a href="events.html">EVENTS</a></li><li><a href="projects.html">PROJECTS</a></li><li><a href="corona.html">COVID-19</a></li></ul>
           </li>
-          <li><a href="contactus.html" style="color:white;"><b>CONTACT US</b></a></li>
-          <li><a href="donation.html" style="color:white;"><b>DONATE</b></a></li>
+          <li><a href="contactus.html" style="color:#fff"><b>CONTACT US</b></a></li>
+          <li><a href="donation.html" style="color:#fff"><b>DONATE</b></a></li>
         </ul>
       </div>
     </div>
   </nav>
 
-  <!-- COVID-19 Awareness Section -->
-  <section class="section_all" id="about">
+  <!-- Hero (same structure as index.html) -->
+  <header class="hero-x" style="margin-top:-90px;padding-top:190px;">
     <div class="container">
-      <div class="text-center">
-        <h2 class="section-title" style="color: blue;"><b>Corona Virus Pandemic</b></h2>
-      </div>
+      <h1>Standing together against<br><span class="typed" data-words="COVID-19|Misinformation|Fear|Illness"></span></h1>
+      <p class="lead">How Pasaydan Seva Prakalp helped families stay informed and protected during the pandemic.</p>
+      <a href="donation.html" class="btn-psp">Donate Now</a>
+      <a href="volunteersForm.html" class="btn-psp outline">Become a Volunteer</a>
+    </div>
+  </header>
 
-      <div class="row" style="margin-top: 40px;">
-        <div class="col-lg-6">
-          <div class="about_header_main">
-            <h4 class="about_heading">About Our Organisation</h4>
-            <p style="color: black; text-align: justify; font-size: 50px; line-height: 1.8;"></p>
-              As much as COVID-19 is a global health crisis, it is also a human crisis. Prevention such as vaccines is one of the most effective measures. Before vaccines, mask usage reduced transmission. SGJSS undertook awareness programs, free mask distribution, and social media campaigns to combat misinformation.
-            </p>
-            <p style="color: black; text-align: justify; font-size: 18px; line-height: 1.8;"></p>
-              The organization is governed by a 9-member elected committee, meeting quarterly with experts from health, agriculture, and environment to review and plan impactful actions.
-            </p>
-          </div>
-        </div>
-        <div class="col-lg-6 img_about">
-          <img src="images/corona2.jpeg" alt="Corona Awareness">
-        </div>
+  <!-- Our response -->
+  <section class="section-x">
+    <div class="container"><div class="row about-row">
+      <div class="col-md-7 reveal"><img src="images/rus.jpg" class="img-responsive" alt="PSP COVID-19 awareness campaign" loading="lazy" style="width:100%;border-radius:14px;box-shadow:var(--psp-shadow)"></div>
+      <div class="col-md-5 reveal about-text" style="padding-left:40px">
+        <span class="eyebrow">Our Response</span>
+        <h2 style="color:var(--psp-text);margin-top:6px">A health crisis and a human crisis</h2>
+        <p class="body-x">COVID-19 was as much a human crisis as a global health crisis. Prevention is one of the most effective protections, and before vaccines were available, wearing masks reduced the spread of the virus.</p>
+        <p class="body-x">Pasaydan Seva Prakalp responded with awareness programmes, free mask distribution and social media campaigns to fight misinformation.</p>
+        <ul class="tick-list">
+          <li>Free masks to reduce the spread</li>
+          <li>Awareness in rural and urban areas</li>
+          <li>Facts to counter misinformation</li>
+        </ul>
       </div>
+    </div></div>
+  </section>
 
-      <div class="row" style="margin-top: 40px;">
-        <div class="col-lg-6">
-          <div class="about_content_box_all text-center">
-            <div class="about_icon"><i class="fas fa-walking"></i></div>
-            <h5 class="mt-3"><b>Action</b></h5>
-            <p style="color: black;">
-              PSP promotes mask usage, social distancing, and awareness in multiple languages. Campaigns include posters, videos, social media outreach, and physical meetings, targeting both urban and rural areas.
-            </p>
-          </div>
-        </div>
-        <div class="col-lg-6">
-          <div class="about_content_box_all text-center">
-            <div class="about_icon"><i class="fas fa-poll"></i></div>
-            <h5 class="mt-3"><b>Impact</b></h5>
-            <p style="color: black;">
-              Increased awareness led to better precautionary practices and reduced virus spread. These efforts also helped mitigate the socio-economic consequences of the pandemic in underserved communities.
-            </p>
-          </div>
-        </div>
+  <!-- What we did -->
+  <section class="section-x" style="background:var(--psp-card)">
+    <div class="container">
+      <h2 class="title-x reveal">What We Did</h2>
+      <p class="sub-x reveal">Four ways PSP helped communities stay safe</p>
+      <div class="row eq">
+        <div class="col-md-3 col-sm-6 reveal"><div class="card-x text-center"><i class="ic fa-solid fa-mask-face"></i><h4>Free Mask Distribution</h4><p>Masks distributed free of charge to help reduce the spread of the virus.</p></div></div>
+        <div class="col-md-3 col-sm-6 reveal"><div class="card-x text-center"><i class="ic fa-solid fa-bullhorn"></i><h4>Awareness Programmes</h4><p>Programmes promoting mask use and social distancing in the community.</p></div></div>
+        <div class="col-md-3 col-sm-6 reveal"><div class="card-x text-center"><i class="ic fa-solid fa-share-nodes"></i><h4>Social Media Campaigns</h4><p>Online campaigns that countered misinformation with clear facts.</p></div></div>
+        <div class="col-md-3 col-sm-6 reveal"><div class="card-x text-center"><i class="ic fa-solid fa-language"></i><h4>Multilingual Outreach</h4><p>Posters, videos and physical meetings in multiple languages, reaching both urban and rural areas.</p></div></div>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="site-footer">
+  <!-- Impact -->
+  <section class="counters">
+    <div class="container reveal">
+      <span class="eyebrow" style="color:#ffd166">Impact</span>
+      <p class="impact-text">Increased awareness led to better precautionary practices and reduced the spread of the virus. These efforts also helped reduce the socio-economic consequences of the pandemic in underserved communities.</p>
+    </div>
+  </section>
+
+  <!-- Official sources -->
+  <section class="section-x">
+    <div class="container" style="max-width:860px">
+      <h2 class="title-x reveal">Stay Informed</h2>
+      <p class="sub-x reveal">For the latest health guidance, always rely on official sources</p>
+      <div class="row eq">
+        <div class="col-sm-6 reveal"><a class="card-x text-center src-card" href="https://www.mohfw.gov.in" target="_blank" rel="noopener"><i class="ic fa-solid fa-landmark"></i><h4>Ministry of Health &amp; Family Welfare<i class="fa-solid fa-arrow-up-right-from-square"></i></h4><p>Official guidance and updates from the Government of India.</p></a></div>
+        <div class="col-sm-6 reveal"><a class="card-x text-center src-card" href="https://www.who.int" target="_blank" rel="noopener"><i class="ic fa-solid fa-earth-asia"></i><h4>World Health Organization<i class="fa-solid fa-arrow-up-right-from-square"></i></h4><p>Global health information and advice.</p></a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-band">
+    <div class="container text-center reveal">
+      <h2>Help us be ready for the next crisis</h2>
+      <p>Your support lets us respond quickly with awareness, supplies and care when communities need it.</p>
+      <a href="donation.html" class="btn-psp">Donate Now</a>
+      <a href="contactus.html" class="btn-psp outline">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- Footer (identical to index.html) -->
+  <footer class="psp-footer">
     <div class="container">
-      <div class="grid-container">
-        <div class="grid-item">
-          <img src="images/logo11.png" class="logo-img" style="border-radius: 50%;">
-        </div>
-        <div class="grid-item inner-grid-container">
-          <div><a href="index.html">Home</a></div>
-          <div><a href="projects.html">Our Projects</a></div>
-          <div><a href="privacy.html">Privacy Policy</a></div>
-          <div><a href="volunteersForm.html">Join Us</a></div>
-          <div><a href="contactus.html">Contact Us</a></div>
-        </div>
-        <div class="grid-item">
-          <div class="social-buttons">
-            <a href="https://www.instagram.com/pasaydan_anath_ashram//" target="_blank"><i class="fab fa-instagram"></i></a>
-            <a href="https://www.facebook.com/Pasaydansevaprakalp/" target="_blank"><i class="fab fa-facebook"></i></a>
-            <a href="https://api.whatsapp.com/send/?phone=9765335758 " target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <div class="row">
+        <div class="col-md-4 col-sm-6 pf-col">
+          <a href="index.html" class="pf-brand">
+            <img src="images/logo11.jpg" alt="PSP logo">
+            <span>Pasaydan Seva<br>Prakalp</span>
+          </a>
+          <p class="pf-about">A home for orphaned and underprivileged children in Beed, Maharashtra, providing shelter, nutritious food and education.</p>
+          <div class="pf-social">
+            <a href="https://www.instagram.com/pasaydan_anath_ashram/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/Pasaydansevaprakalp/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.5v3.3h2.9V22h3.1z"/></svg>
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=919765335758" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.5-.7-2.4-1.3-3.4-2.9-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.8-1 1.6-1 2.6s.7 2 .8 2.1c.1.1 1.8 2.8 4.5 3.9 1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+            </a>
           </div>
         </div>
+
+        <div class="col-md-2 col-sm-3 col-xs-6 pf-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="projects.html">Our Projects</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="photos.html">Gallery</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-2 col-sm-3 col-xs-6 pf-col">
+          <h5>Get Involved</h5>
+          <ul>
+            <li><a href="donation.html">Donate</a></li>
+            <li><a href="volunteersForm.html">Join Us</a></li>
+            <li><a href="volunteers.html">Our Volunteers</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-sm-12 pf-col">
+          <h5>Contact</h5>
+          <ul class="pf-contact">
+            <li><i class="fa fa-map-marker-alt"></i><span>Beed-Parli National Highway, Lakshiman Nagar, Tanda, Dhekan Moha, Maharashtra 431122</span></li>
+            <li><i class="fa fa-phone"></i><a href="tel:+919765335758">+91 97653 35758</a></li>
+            <li><i class="fa fa-envelope"></i><a href="mailto:pasaydanseva@gmail.com">pasaydanseva@gmail.com</a></li>
+          </ul>
+          <a href="donation.html" class="pf-cta">Donate Now <i class="fa fa-heart"></i></a>
+        </div>
       </div>
-      <hr>
-      <p class="text-center">© 2025 PSP | All rights reserved</p>
+
+      <div class="pf-bottom">
+        <span>&copy; <span id="pf-year">2025</span> Pasaydan Seva Prakalp. All rights reserved.</span>
+        <a href="#" id="pf-top">Back to top &#8679;</a>
+      </div>
     </div>
+    <script>
+      document.getElementById('pf-year').textContent = new Date().getFullYear();
+      document.getElementById('pf-top').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    </script>
   </footer>
 
-  <!-- Scripts -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="js/enhancements.js" defer></script>
 </body>
 </html>

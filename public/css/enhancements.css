@@ -1,0 +1,654 @@
+/* =====================================================================
+   css/enhancements.css
+   Link AFTER style.css on every page. Loads last, so it wins ties.
+
+   CONTENTS
+     1.  Theme variables + dark mode
+     2.  Base page
+     3.  Navbar (Bootstrap navbar tweaks; replaced later by navbar.css)
+     4.  Hero and buttons
+     5.  Sections and cards
+     6.  Counters, filters, testimonial, scroll reveal
+     7.  Floating buttons and toast
+     8.  About / team / volunteer components
+     9.  Equal-height rows  (.row.eq)
+     10. Photo gallery + lightbox
+     11. Videos
+     12. What-we-do pages: causes, programmes, event timeline
+     13. Forms, contact, volunteer form, donation page
+     14. Footer
+     15. Kept for sections that are commented out in your HTML
+
+   REMOVED (no page or script used them): FAQ accordion, .page-hero,
+   .breadcrumb-x, .mv-card, .focus-card, .steps/.step/.step-n,
+   .founder-quote, donation amount chips, and the old duplicate rules
+   (two .fab blocks, two footer blocks, scattered .row.eq rules).
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. THEME VARIABLES
+   Every colour below is a CSS variable, so dark mode only has to
+   redefine these. The theme button in the corner sets data-theme="dark"
+   on <html> (saved in localStorage by enhancements.js).
+   --------------------------------------------------------------------- */
+:root {
+  --psp-navy: #2a2a72;      /* brand dark blue */
+  --psp-blue: #009ffd;      /* brand light blue */
+  --psp-bg: #f4f6fb;        /* page background */
+  --psp-card: #ffffff;      /* card background */
+  --psp-text: #1f2340;      /* main text */
+  --psp-muted: #5b6080;     /* secondary text */
+  --psp-radius: 14px;       /* corner radius for cards */
+  --psp-shadow: 0 10px 30px rgba(42, 42, 114, .12);
+}
+[data-theme="dark"] {
+  --psp-bg: #12142b;
+  --psp-card: #1c1f3d;
+  --psp-text: #e8eaff;
+  --psp-muted: #a3a8d0;
+  --psp-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASE PAGE
+   --------------------------------------------------------------------- */
+html { scroll-behavior: smooth; }
+
+/* !important beats the inline background some old pages set.
+   padding-top:90px leaves room for the fixed navbar. */
+body {
+  background: var(--psp-bg) !important;
+  color: var(--psp-text);
+  transition: background .3s, color .3s;
+  padding-top: 90px;
+}
+
+/* Thin progress bar at the very top of the page (width set by JS) */
+#scroll-progress {
+  position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 2000;
+  background: linear-gradient(90deg, #ffd166, #06d6a0); transition: width .1s;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. NAVBAR  (Bootstrap navbar tweaks)
+   Replace this whole section with css/navbar.css when you switch to the
+   custom navbar.
+   --------------------------------------------------------------------- */
+/* Pinned navbar: fixed size, never moves or resizes while scrolling */
+.navbar-fixed-top {
+  position: fixed !important; top: 0 !important; left: 0; right: 0;
+  z-index: 1030; transform: none !important; margin: 0;
+}
+.navbar-fixed-top.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,.25); }  /* "scrolled" added by JS */
+
+/* Yellow underline under the current page and on hover */
+.navbar-nav > li > a { position: relative; }
+.navbar-nav > li > a.active::after, .navbar-nav > li > a:hover::after {
+  content: ""; position: absolute; left: 15px; right: 15px; bottom: 6px; height: 2px; background: #ffd166;
+}
+
+.dropdown-menu { background: var(--psp-navy); border: 0; border-radius: 10px; }
+.dropdown-menu > li > a { color: #fff !important; }
+.dropdown-menu > li > a:hover { background: rgba(255,255,255,.15) !important; }
+
+
+/* ---------------------------------------------------------------------
+   4. HERO AND BUTTONS
+   --------------------------------------------------------------------- */
+.hero-x {
+  position: relative; overflow: hidden; color: #fff; text-align: center; padding: 110px 20px 130px;
+  background: linear-gradient(135deg, #2a2a72, #009ffd);
+}
+/* Two soft floating circles behind the text */
+.hero-x::before, .hero-x::after {
+  content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.08);
+  animation: float 9s ease-in-out infinite;
+}
+.hero-x::before { width: 320px; height: 320px; top: -90px; left: -70px; }
+.hero-x::after { width: 220px; height: 220px; bottom: -60px; right: 8%; animation-delay: -4s; }
+@keyframes float { 50% { transform: translateY(26px) scale(1.05); } }
+
+.hero-x h1 { font-size: clamp(32px, 6vw, 58px); font-weight: 700; margin: 0 0 16px; color: #fff; }
+.hero-x .typed { color: #ffd166; border-right: 3px solid #ffd166; padding-right: 4px; }   /* typing cursor */
+.hero-x p.lead { font-size: 20px; opacity: .95; max-width: 720px; margin: 0 auto 30px; }
+
+/* Pill button. The transparent 2px border keeps solid and outline buttons the same size. */
+.btn-psp {
+  display: inline-block; box-sizing: border-box; line-height: 1.4; border: 2px solid transparent;
+  border-radius: 50px; padding: 11px 32px; margin: 6px; font-weight: 600; font-size: 17px;
+  background: #ffd166; color: #2a2a72; transition: transform .2s, box-shadow .2s; text-decoration: none;
+}
+.btn-psp:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,.25); color: #2a2a72; text-decoration: none; }
+.btn-psp.outline { background: transparent; color: #fff; border: 2px solid #fff; }
+.btn-psp.outline:hover { background: #fff; color: var(--psp-navy); }
+.btn-sm-psp { padding: 7px 24px; font-size: 15px; margin: 0; }   /* small variant (cause cards) */
+
+
+/* ---------------------------------------------------------------------
+   5. SECTIONS AND CARDS
+   --------------------------------------------------------------------- */
+.section-x { padding: 70px 0; }
+.section-x h2.title-x { text-align: center; font-weight: 700; margin-bottom: 10px; color: var(--psp-text); }
+.section-x .sub-x { text-align: center; color: var(--psp-muted); margin-bottom: 40px; }
+
+.card-x {
+  background: var(--psp-card); border-radius: var(--psp-radius); box-shadow: var(--psp-shadow); padding: 28px;
+  height: 100%; transition: transform .3s, box-shadow .3s; margin-bottom: 24px;
+}
+.card-x:hover { transform: translateY(-8px); }
+.card-x i.ic { font-size: 40px; color: var(--psp-blue); margin-bottom: 14px; display: block; }
+.card-x h4 { color: var(--psp-text); font-weight: 600; }
+.card-x p { color: var(--psp-muted); }
+
+/* Small uppercase label above a heading */
+.eyebrow { display: inline-block; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: var(--psp-blue); }
+/* Paragraph used next to images on About pages */
+.body-x { color: var(--psp-muted); font-size: 17px; line-height: 1.8; }
+/* Green tick bullets */
+.tick-list { list-style: none; padding: 0; margin: 18px 0 0; }
+.tick-list li { color: var(--psp-text); padding-left: 30px; position: relative; margin-bottom: 10px; }
+.tick-list li::before {
+  content: "\2713"; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  background: #06d6a0; color: #fff; font-size: 13px; text-align: center; line-height: 22px;
+}
+.tick-list.light li { color: #fff; }                                   /* on dark panels */
+.tick-list.light li::before { background: #ffd166; color: #2a2a72; }
+
+/* Image + text row: space between them, text left aligned */
+.about-text { padding-left: 70px; text-align: left; }
+.about-text h2, .about-text p { text-align: left; }
+.about-row { display: flex; flex-wrap: wrap; align-items: center; }
+@media (max-width: 991px) {
+  .about-text { padding-left: 15px; margin-top: 30px; }
+  .about-row { display: block; }
+}
+
+/* Call-to-action band above the footer */
+.cta-band { background: linear-gradient(135deg, #2a2a72, #009ffd); color: #fff; padding: 70px 0; }
+.cta-band h2 { color: #fff; margin-top: 0; font-weight: 700; }
+.cta-band p { font-size: 18px; opacity: .95; margin-bottom: 24px; }
+
+/* Small blue pill label */
+.tag {
+  display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 20px; padding: 2px 12px; background: rgba(0,159,253,.14); color: var(--psp-blue);
+}
+
+
+/* ---------------------------------------------------------------------
+   6. COUNTERS, FILTERS, TESTIMONIAL, SCROLL REVEAL
+   --------------------------------------------------------------------- */
+/* Blue band used for impact text and the newsletter */
+.counters { background: linear-gradient(135deg, #2a2a72, #009ffd); color: #fff; padding: 60px 0; text-align: center; }
+.impact-text { font-size: 22px; line-height: 1.7; max-width: 820px; margin: 0 auto; }
+
+/* Filter buttons (projects, events). .hide is toggled by JS. */
+.filter-bar { text-align: center; margin-bottom: 30px; }
+.filter-btn {
+  border: 2px solid var(--psp-navy); background: transparent; color: var(--psp-text); border-radius: 30px;
+  padding: 6px 20px; margin: 4px; transition: .2s;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--psp-navy); color: #fff; }
+.proj { transition: opacity .3s, transform .3s; }
+.proj.hide { display: none; }
+
+/* Rotating donor quote */
+.quote-card { text-align: center; font-size: 20px; font-style: italic; color: var(--psp-text); min-height: 110px; }
+.quote-card small { display: block; margin-top: 12px; font-style: normal; color: var(--psp-muted); }
+
+/* Scroll reveal: .reveal starts hidden, JS adds .visible when it enters the screen */
+.reveal { opacity: 0; transform: translateY(35px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+  .hero-x::before, .hero-x::after { animation: none; }
+}
+
+
+/* ---------------------------------------------------------------------
+   7. FLOATING BUTTONS AND TOAST
+   --------------------------------------------------------------------- */
+.fab {
+  position: fixed; right: 20px; width: 48px; height: 48px; border-radius: 50%; border: 0; color: #fff;
+  font-size: 20px; z-index: 1500; background: var(--psp-navy); box-shadow: var(--psp-shadow);
+  transition: transform .2s, opacity .3s;
+  /* flex centring so every icon sits exactly in the middle */
+  display: flex !important; align-items: center; justify-content: center;
+  padding: 0 !important; line-height: 1; text-decoration: none !important; cursor: pointer;
+}
+.fab svg { width: 22px; height: 22px; fill: #fff; display: block; }
+.fab svg.st { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }  /* line icons */
+.fab:hover { transform: scale(1.1); }
+#to-top { bottom: 20px; opacity: 0; pointer-events: none; }        /* hidden until you scroll */
+#to-top.show { opacity: 1; pointer-events: auto; }
+#theme-toggle { bottom: 80px; background: var(--psp-blue); }
+#wa-fab { bottom: 140px; background: #25d366; }
+@media (max-width: 575px) { .fab { right: 12px; width: 42px; height: 42px; } }
+
+/* Toast notification (top right) */
+#toast-wrap { position: fixed; top: 100px; right: 20px; z-index: 3000; }
+.toast-x {
+  background: var(--psp-card); color: var(--psp-text); border-left: 5px solid #06d6a0; padding: 14px 20px;
+  border-radius: 8px; box-shadow: var(--psp-shadow); margin-bottom: 10px; animation: slidein .35s; max-width: 320px;
+}
+.toast-x.error { border-left-color: #ef476f; }
+@keyframes slidein { from { transform: translateX(120%); } }
+
+
+/* ---------------------------------------------------------------------
+   8. ABOUT / TEAM / VOLUNTEER COMPONENTS
+   --------------------------------------------------------------------- */
+/* Four facts in a white strip that overlaps the hero */
+.facts-strip { position: relative; z-index: 2; margin-top: -60px; }
+.facts {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; background: var(--psp-card);
+  border-radius: var(--psp-radius); box-shadow: var(--psp-shadow); padding: 26px;
+}
+.fact { display: flex; align-items: center; gap: 14px; }
+.fact > i {
+  font-size: 28px; color: var(--psp-blue); width: 44px; height: 44px; display: flex; align-items: center;
+  justify-content: center; border-radius: 12px; background: rgba(0,159,253,.12); flex-shrink: 0;
+}
+.fact b { display: block; color: var(--psp-text); font-weight: 600; }
+.fact span { color: var(--psp-muted); font-size: 14px; }
+@media (max-width: 991px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 575px) { .facts { grid-template-columns: 1fr; } .facts-strip { margin-top: -40px; } }
+
+/* Team / volunteer cards */
+.team-card {
+  text-align: center; background: var(--psp-bg); border-radius: var(--psp-radius); box-shadow: var(--psp-shadow);
+  padding: 28px 20px; margin-bottom: 24px; transition: transform .3s;
+}
+.team-card:hover { transform: translateY(-8px); }
+.team-card img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 4px solid var(--psp-blue); margin-bottom: 14px; }
+.team-card h4 { margin: 0 0 4px; color: var(--psp-text); font-weight: 600; }
+.team-card span { color: var(--psp-muted); font-size: 14px; }
+/* Round blue placeholder when there is no photo */
+.avatar-ph {
+  width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 14px; display: flex; align-items: center;
+  justify-content: center; font-size: 52px; color: #fff; background: linear-gradient(135deg, #2a2a72, #009ffd);
+  border: 4px solid var(--psp-blue);
+}
+
+/* Volunteers page: card with role badge, quote and footer */
+.vol-card { display: flex; flex-direction: column; align-items: center; background: var(--psp-card); }
+.vol-card .role {
+  display: inline-block; background: rgba(0,159,253,.14); color: var(--psp-blue); border-radius: 20px;
+  padding: 2px 14px; font-size: 13px; font-weight: 600; margin-bottom: 12px;
+}
+.vol-quote { color: var(--psp-muted); font-size: 15px; line-height: 1.7; font-style: italic; flex: 1; margin: 0 0 16px; }
+.vol-foot {
+  display: flex; width: 100%; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(128,128,160,.25); padding-top: 14px; margin-top: auto; font-size: 14px; color: var(--psp-muted);
+}
+.vol-foot i { color: var(--psp-blue); margin-right: 4px; }
+.vol-fb {
+  width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--psp-navy); transition: transform .2s, background .2s;
+}
+.vol-fb svg { width: 16px; height: 16px; fill: #fff; display: block; }
+.vol-fb:hover { background: var(--psp-blue); transform: translateY(-3px); }
+
+
+/* ---------------------------------------------------------------------
+   9. EQUAL-HEIGHT ROWS
+   Add class "eq" to a Bootstrap .row so all cards in it are the same
+   height. Order matters here: the .proj rule must stay last so filtered
+   cards stay flex even on phones.
+   --------------------------------------------------------------------- */
+.row.eq { display: flex; flex-wrap: wrap; }
+.row.eq::before, .row.eq::after { display: none; }            /* remove Bootstrap's clearfix pseudo-elements */
+.row.eq > [class*="col-"] { display: flex; }
+.row.eq .card-x, .row.eq .need-card, .row.eq .team-card { width: 100%; height: auto; flex: 1; }
+.row.eq .map-card, .row.eq .form-card, .row.eq .side-panel, .row.eq .cause-card, .row.eq .pg-card { width: 100%; flex: 1; }
+@media (min-width: 992px) { .row.eq .team-card h4 { min-height: 52px; } }
+@media (max-width: 767px) { .row.eq > [class*="col-"] { display: block; } }
+.row.eq > .proj { display: flex; }
+
+
+/* ---------------------------------------------------------------------
+   10. PHOTO GALLERY + LIGHTBOX  (tiles are built by enhancements.js)
+   --------------------------------------------------------------------- */
+.g-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.g-item {
+  position: relative; display: block; overflow: hidden; aspect-ratio: 1 / 1; border-radius: var(--psp-radius);
+  box-shadow: var(--psp-shadow); background: var(--psp-card); cursor: zoom-in;
+}
+.g-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.g-item:hover img, .g-item:focus-visible img { transform: scale(1.08); }
+.g-zoom {                                                       /* magnifier overlay on hover */
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, rgba(42,42,114,0) 40%, rgba(42,42,114,.65)); opacity: 0; transition: opacity .3s;
+}
+.g-zoom svg {
+  width: 40px; height: 40px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  background: rgba(255,255,255,.18); border-radius: 50%; padding: 9px; box-sizing: content-box;
+}
+.g-item:hover .g-zoom, .g-item:focus-visible .g-zoom { opacity: 1; }
+.g-item:focus-visible { outline: 3px solid var(--psp-blue); outline-offset: 3px; }
+@media (max-width: 991px) { .g-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+@media (max-width: 575px) { .g-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+@media (hover: none) { .g-zoom { display: none; } }             /* no hover on touch screens */
+
+/* Full-screen photo viewer */
+#lightbox {
+  position: fixed; inset: 0; z-index: 4000; display: flex; align-items: center; justify-content: center;
+  background: rgba(10,10,30,.93); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s;
+}
+#lightbox.open { opacity: 1; visibility: visible; }
+#lightbox figure { margin: 0; max-width: 88vw; text-align: center; }
+#lightbox figure img { max-width: 88vw; max-height: 80vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+#lightbox figcaption { color: #dfe3ff; margin-top: 12px; font-size: 15px; letter-spacing: 1px; }
+.lb-btn {
+  position: absolute; border: 0; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.14);
+  color: #fff; font-size: 30px; line-height: 1; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s;
+}
+.lb-btn:hover, .lb-btn:focus-visible { background: var(--psp-blue); outline: 0; }
+.lb-close { top: 20px; right: 20px; font-size: 34px; }
+.lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 575px) { .lb-prev { left: 8px; } .lb-next { right: 8px; } .lb-btn { width: 40px; height: 40px; } }
+
+
+/* ---------------------------------------------------------------------
+   11. VIDEOS  (YouTube loads only after the play button is clicked)
+   --------------------------------------------------------------------- */
+.v-stage-wrap { max-width: 960px; margin: 0 auto 50px; }
+#video-stage {
+  position: relative; aspect-ratio: 16 / 9; border-radius: var(--psp-radius); overflow: hidden;
+  background: #0b0b24; box-shadow: var(--psp-shadow);
+}
+#video-stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.v-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: #0b0b24; cursor: pointer; }
+.v-play img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: .85; transition: opacity .3s, transform .5s; }
+.v-play:hover img, .v-play:focus-visible img { opacity: 1; transform: scale(1.03); }
+.v-play > span {                                                /* round play button */
+  position: absolute; top: 50%; left: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;
+  background: linear-gradient(135deg, #2a2a72, #009ffd); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45); transition: transform .25s;
+}
+.v-play:hover > span, .v-play:focus-visible > span { transform: scale(1.12); }
+.v-play svg { width: 38px; height: 38px; fill: #fff; margin-left: 5px; }
+#video-title[hidden] { display: none; }
+#video-title { text-align: center; color: var(--psp-text); font-weight: 600; margin: 18px 0 0; }
+.v-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.v-card {
+  display: block; width: calc(33.333% - 15px); padding: 0; border: 3px solid transparent; text-align: left; cursor: pointer;
+  background: var(--psp-card); border-radius: var(--psp-radius); box-shadow: var(--psp-shadow); overflow: hidden;
+  transition: transform .3s, border-color .2s;
+}
+.v-card:hover, .v-card:focus-visible { transform: translateY(-6px); outline: 0; }
+.v-card.active { border-color: var(--psp-blue); }
+.v-thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; }
+.v-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v-badge {
+  position: absolute; right: 12px; bottom: 12px; width: 42px; height: 42px; border-radius: 50%;
+  background: rgba(42,42,114,.9); display: flex; align-items: center; justify-content: center;
+}
+.v-badge svg { width: 18px; height: 18px; fill: #fff; margin-left: 2px; }
+.v-name { display: block; padding: 14px 18px; color: var(--psp-text); font-weight: 600; }
+@media (max-width: 991px) { .v-card { width: calc(50% - 11px); } }
+@media (max-width: 575px) {
+  .v-card { width: 100%; }
+  .v-play > span { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+}
+
+
+/* ---------------------------------------------------------------------
+   12. WHAT-WE-DO PAGES: CAUSES, PROGRAMMES, EVENT TIMELINE
+   --------------------------------------------------------------------- */
+/* Cause card with funding progress bar (values come from data-raised / data-goal) */
+.cause-card {
+  display: flex; flex-direction: column; background: var(--psp-card); border-radius: var(--psp-radius);
+  box-shadow: var(--psp-shadow); padding: 28px; margin-bottom: 24px; transition: transform .3s;
+}
+.cause-card:hover { transform: translateY(-6px); }
+.cause-head { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.cause-head > i {
+  font-size: 28px; color: #fff; width: 58px; height: 58px; flex-shrink: 0; display: flex; align-items: center;
+  justify-content: center; border-radius: 14px; background: linear-gradient(135deg, #2a2a72, #009ffd);
+}
+.cause-head h4 { margin: 0; color: var(--psp-text); font-weight: 600; font-size: 21px; }
+.cause-card > p { color: var(--psp-muted); line-height: 1.7; flex: 1; }
+.prog { height: 12px; border-radius: 12px; background: rgba(128,128,160,.22); overflow: hidden; margin: 14px 0 10px; }
+.prog-fill { height: 100%; width: 0; border-radius: 12px; background: linear-gradient(90deg, #009ffd, #06d6a0); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.prog-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; color: var(--psp-muted); }
+.prog-meta b { color: var(--psp-text); }
+.cause-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.js-pct { font-weight: 600; color: var(--psp-blue); }
+
+/* Programme card: picture on top */
+.pg-card {
+  display: flex; flex-direction: column; background: var(--psp-card); border-radius: var(--psp-radius);
+  box-shadow: var(--psp-shadow); overflow: hidden; margin-bottom: 24px; transition: transform .3s;
+}
+.pg-card:hover { transform: translateY(-8px); }
+.pg-card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.pg-body { padding: 20px 22px 24px; flex: 1; }
+.pg-body h4 { margin: 10px 0 8px; color: var(--psp-text); font-weight: 600; }
+.pg-body p { margin: 0; color: var(--psp-muted); line-height: 1.7; font-size: 15px; }
+
+/* Event timeline: vertical line with a dot per event */
+.timeline { position: relative; padding-left: 40px; margin-top: 20px; }
+.timeline::before {
+  content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(#009ffd, #2a2a72); border-radius: 3px;
+}
+.tl-item { position: relative; margin-bottom: 26px; }
+.timeline .tl-item.hide { display: none; }                      /* filtered out */
+.tl-dot {
+  position: absolute; left: -39px; top: 22px; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--psp-card); border: 5px solid var(--psp-blue);
+}
+.tl-card { background: var(--psp-card); border-radius: var(--psp-radius); box-shadow: var(--psp-shadow); padding: 20px 24px; }
+.tl-year { display: inline-block; background: var(--psp-navy); color: #fff; border-radius: 20px; padding: 2px 14px; font-size: 13px; margin-bottom: 8px; }
+.tl-card h4 { margin: 4px 0 6px; color: var(--psp-text); font-weight: 600; }
+.tl-card p { margin: 0; color: var(--psp-muted); }
+.timeline .tl-card p { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }   /* justified event text */
+.tl-img { width: 100%; height: 230px; object-fit: cover; border-radius: 10px; margin-bottom: 14px; display: block; }
+.tl-meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; color: var(--psp-muted); }
+.tl-meta i { color: var(--psp-blue); margin-right: 4px; }
+
+/* COVID page: official-source link cards */
+.src-card { display: block; text-decoration: none !important; }
+.src-card h4 i { color: var(--psp-blue); margin-left: 6px; font-size: 16px; }
+
+
+/* ---------------------------------------------------------------------
+   13. FORMS, CONTACT, VOLUNTEER FORM, DONATION PAGE
+   --------------------------------------------------------------------- */
+/* Inputs (validation messages are added by enhancements.js) */
+.form-x input, .form-x textarea {
+  width: 100%; padding: 12px 14px; margin-bottom: 4px; border-radius: 10px; border: 2px solid #d5d9ee;
+  background: var(--psp-card); color: var(--psp-text); transition: border-color .2s; font-size: 15px;
+}
+.form-x input:focus, .form-x textarea:focus { border-color: var(--psp-blue); outline: 0; }
+.form-x .invalid { border-color: #ef476f; }
+.form-x .err { color: #ef476f; font-size: 13px; min-height: 18px; margin-bottom: 8px; }
+.form-x button[type=submit]:disabled { opacity: .6; cursor: wait; }
+
+/* White card that holds a form */
+.form-card { background: var(--psp-card); border-radius: var(--psp-radius); box-shadow: var(--psp-shadow); padding: 30px; margin-bottom: 24px; }
+.form-card .fld { margin-bottom: 8px; }
+.form-card label { display: block; font-weight: 600; font-size: 14px; color: var(--psp-text); margin-bottom: 6px; }
+.form-card textarea { resize: vertical; min-height: 120px; font-family: inherit; }
+.form-card .req { color: #ef476f; }                             /* red asterisk */
+.form-note { margin: 14px 0 0; font-size: 13px; color: var(--psp-muted); text-align: center; }
+.form-note a { color: var(--psp-blue); }
+
+/* Contact page */
+.c-link { color: var(--psp-blue); font-weight: 600; text-decoration: none; word-break: break-word; }
+.c-link:hover { text-decoration: underline; }
+.map-card {
+  position: relative; min-height: 440px; border-radius: var(--psp-radius); overflow: hidden;
+  box-shadow: var(--psp-shadow); background: var(--psp-card); margin-bottom: 24px;
+}
+.map-card iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 991px) { .map-card { min-height: 320px; } }
+#contact-form { scroll-margin-top: 90px; }                      /* keep the heading below the fixed navbar after "#" jumps */
+
+/* Blue side panel next to a form (volunteer form, donation page) */
+.side-panel {
+  color: #fff; border-radius: var(--psp-radius); box-shadow: var(--psp-shadow); padding: 34px 30px; margin-bottom: 24px;
+  background: linear-gradient(135deg, #2a2a72, #009ffd);
+}
+.side-panel h3 { margin: 0 0 18px; color: #fff; font-weight: 700; }
+.side-panel h4 { margin: 28px 0 14px; color: #ffd166; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 15px; }
+.side-panel p.fine { font-size: 14px; opacity: .9; text-align: left; margin-top: 18px; }   /* small print (donation page) */
+.side-panel p.fine a { color: #ffd166; }
+.side-note { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.3); color: #e7eaff; }
+.side-note i { color: #ffd166; margin-right: 6px; }
+.side-note a { color: #fff; font-weight: 600; text-decoration: none; }
+/* Numbered steps with yellow circles */
+.vol-steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+.vol-steps li { counter-increment: s; position: relative; padding: 0 0 14px 46px; color: #e7eaff; line-height: 1.5; }
+.vol-steps li::before {
+  content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%;
+  background: #ffd166; color: #2a2a72; font-weight: 700; text-align: center; line-height: 32px;
+}
+.vol-steps b { color: #fff; }
+#volunteer-form { scroll-margin-top: 90px; }
+
+/* Donation page: bank details */
+.bank { margin: 0; }
+.bank .row-b {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0;
+  border-bottom: 1px solid rgba(0,0,0,.08); text-align: left;
+}
+.bank .row-b:last-child { border-bottom: 0; }
+.bank dt { font-weight: 400; font-size: 13px; color: var(--psp-muted); text-transform: uppercase; letter-spacing: .5px; }
+.bank dd { margin: 2px 0 0; font-size: 18px; font-weight: 600; color: var(--psp-text); word-break: break-all; }
+.copy {
+  flex: none; border: 2px solid var(--psp-blue); background: transparent; color: var(--psp-text); border-radius: 20px;
+  padding: 5px 14px; font-weight: 600; font-size: 13px; cursor: pointer;
+}
+.copy:hover, .copy.done { background: var(--psp-blue); color: #fff; }
+.test-banner { margin-bottom: 10px; padding: 10px 14px; border-radius: 10px; background: #fff3cd; color: #664d03; font-size: 14px; text-align: left; }
+
+
+/* ---------------------------------------------------------------------
+   14. FOOTER
+   --------------------------------------------------------------------- */
+.psp-footer {
+  position: relative; background: linear-gradient(135deg, #1b1b4f, #2a2a72 55%, #0b6fa8); color: #dfe3ff;
+  padding: 60px 0 0; margin-top: 40px;
+}
+.psp-footer::before {                                           /* coloured bar along the top edge */
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #ffd166, #06d6a0, #009ffd);
+}
+.psp-footer a { color: #dfe3ff; text-decoration: none; transition: color .2s, padding-left .2s; }
+.psp-footer a:hover { color: #ffd166; }
+
+/* Left-align everything: style.css centres all text by default */
+.psp-footer, .psp-footer .container, .psp-footer .pf-col, .psp-footer h5, .psp-footer p, .psp-footer li { text-align: left !important; }
+.psp-footer .container { max-width: 1170px; }
+.psp-footer .row { display: flex; flex-wrap: wrap; }
+.psp-footer .row::before, .psp-footer .row::after { display: none; }
+.pf-col { margin-bottom: 34px; }
+
+/* Brand: logo + name */
+.pf-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; text-decoration: none; }
+.pf-brand img { height: 56px; width: 56px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,.4); }
+.pf-brand span { font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 21px; line-height: 1.2; color: #fff; }
+.pf-about { font-size: 15px; line-height: 1.7; opacity: .85; max-width: 340px; margin: 0 0 6px; color: #dfe3ff; }
+
+/* Round social icons (inline SVG) */
+.pf-social { margin-top: 16px; display: flex; gap: 10px; }
+.pf-social a {
+  display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin: 0 !important;
+  border-radius: 50%; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); font-size: 17px;
+  transition: transform .2s, background .2s;
+}
+.pf-social a svg { width: 20px; height: 20px; fill: #fff !important; display: block; transition: fill .2s; }
+.pf-social a:hover { background: #ffd166; border-color: #ffd166; color: #2a2a72; transform: translateY(-4px); }
+.pf-social a:hover svg { fill: #2a2a72 !important; }
+
+/* Column headings with a short yellow underline */
+.psp-footer h5 {
+  color: #fff; font-weight: 600; font-size: 17px; text-transform: uppercase; letter-spacing: 1px;
+  margin: 0 0 18px; position: relative; padding-bottom: 10px; line-height: 1.2; font-family: 'Quicksand', sans-serif;
+}
+.psp-footer h5::after { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 3px; border-radius: 3px; background: #ffd166; }
+
+/* Link lists and contact list */
+.psp-footer ul { list-style: none; padding: 0; margin: 0; }
+.psp-footer ul li { margin-bottom: 10px; font-size: 15px; }
+.psp-footer ul li a { display: inline-block; }
+.psp-footer ul:not(.pf-contact) a:hover { padding-left: 6px; }   /* links slide right on hover */
+.pf-contact li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; margin-bottom: 14px; }
+.pf-contact i { color: #ffd166; margin-top: 4px; width: 16px; text-align: center; }
+.pf-contact li > span, .pf-contact li > a { flex: 1; }
+
+/* Yellow Donate button */
+.pf-cta {
+  display: inline-block; margin-top: 10px; padding: 10px 24px; border-radius: 50px; background: #ffd166;
+  color: #2a2a72 !important; font-weight: 600;
+}
+.pf-cta:hover { transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.3); }
+.pf-cta i { color: #ef476f; margin-left: 4px; }
+
+/* Copyright row */
+.pf-bottom {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  border-top: 1px solid rgba(255,255,255,.18); padding: 18px 0; font-size: 14px; opacity: .9;
+}
+.pf-bottom a { opacity: .9; }
+.pf-bottom a:hover { opacity: 1; }
+
+@media (max-width: 991px) { .psp-footer .pf-col { width: 50%; } .psp-footer .pf-col:last-child { width: 100%; } }
+@media (max-width: 767px) { .pf-bottom { justify-content: center; text-align: center; } .pf-about { max-width: none; } }
+@media (max-width: 575px) { .psp-footer .pf-col { width: 100%; } .psp-footer { padding-top: 44px; } }
+
+/* ---------------------------------------------------------------------
+   HERO: text on the right, rotating photos on the left
+   --------------------------------------------------------------------- */
+.hero-x .container { position: relative; z-index: 1; }   /* keep content above the floating circles */
+
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+
+/* Right column: everything right-aligned */
+.hero-text { text-align: right; }
+.hero-x .hero-text h1 { text-align: right; padding-bottom: 0; font-size: clamp(28px, 3.6vw, 46px); }   /* smaller so it fits the half-width column */
+.hero-x .hero-text p.lead { margin: 0 0 30px auto; }       /* auto on the left pushes the paragraph right */
+
+/* Left column: photos cross-fade, one every 5 seconds (4 photos = 20s loop) */
+.hero-slides {
+  position: relative; aspect-ratio: 4 / 3; border-radius: 18px; overflow: hidden;
+  background: #1b2a5a; box-shadow: 0 18px 40px rgba(0,0,0,.3);
+}
+.hero-slides img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; animation: heroFade 20s infinite;
+}
+/* Each photo starts 5s after the previous one. The first starts at -1s so the box is never empty on load. */
+.hero-slides img:nth-child(1) { animation-delay: -1s; }
+.hero-slides img:nth-child(2) { animation-delay: 4s; }
+.hero-slides img:nth-child(3) { animation-delay: 9s; }
+.hero-slides img:nth-child(4) { animation-delay: 14s; }
+@keyframes heroFade {
+  0%   { opacity: 0; }   /* fade in over 1s */
+  5%   { opacity: 1; }
+  25%  { opacity: 1; }   /* stay visible */
+  30%  { opacity: 0; }   /* fade out while the next one fades in */
+  100% { opacity: 0; }
+}
+
+/* Tablets and phones: stack the photos above the text and centre everything */
+@media (max-width: 991px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-slides { aspect-ratio: 16 / 9; max-width: 560px; width: 100%; margin: 0 auto; }
+  .hero-text, .hero-x .hero-text h1 { text-align: center; font-size: clamp(30px, 6vw, 46px); }
+  .hero-x .hero-text p.lead { margin: 0 auto 30px; }
+}
+
+/* Visitors who turned off animation see the first photo only */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slides img { animation: none; }
+  .hero-slides img:first-child { opacity: 1; }
+}

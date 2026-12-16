@@ -1,164 +1,287 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-  <title>PASAYDAN SEVA PRAKALP | Home</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <title>Pasaydan Seva Prakalp | Home</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pasaydan Seva Prakalp, founded in 2009 by Govardhan Darade in Beed, 
+  Maharashtra, is a home for orphaned and underprivileged children, providing shelter, nutritious food and education.">
+  <!--Favicon-->
   <link rel="shortcut icon" href="images/logo11.jpg">
-
-  <!-- External CSS -->
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/home.css">
-
-  <!-- Bootstrap -->
+ 
   <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-
-  <!-- Fonts & Icons -->
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fredoka+One&family=Kanit:wght@300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Kanit:wght@300;400&display=swap">
 
-  <style>
-    .hero {
-      background: linear-gradient(135deg, #2a2a72, #009ffd);
-      color: white;
-      padding: 80px 30px;
-      text-align: center;
-    }
-    .hero h1 {
-      font-size: 48px;
-      margin-bottom: 20px;
-    }
-    .hero p {
-      font-size: 20px;
-    }
-    .btn-main {
-      background-color: #009ffd;
-      color: white;
-      margin: 10px;
-      padding: 10px 25px;
-    }
-    .icon-section i {
-      font-size: 50px;
-      color: #2a2a72;
-    }
-    .icon-section h4 {
-      margin-top: 15px;
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/enhancements.css">
+
+  <style>body{font-family:'Kanit','sans-serif'}</style>
 </head>
 
 <body>
+ 
+  <!-- Navigation Bar(same on every page) -->
+  <nav class="navbar navbar-default navbar-fixed-top" 
+  style="background-image: linear-gradient(315deg, #2a2a72 0%, #009ffd 74%); padding:15px 0;">
 
-  <!-- Navigation -->
-  <nav class="navbar navbar-default navbar-fixed-top" style="background-color: #2a2a72; background-image: linear-gradient(315deg, #2a2a72 0%, #009ffd 74%); padding-top:15px; padding-bottom:15px;">
+    <!--Main Div-->
     <div class="container-fluid">
-      <div class="navbar-header">
-        <img src="images/logo11.jpg" height="50px" style="border-radius: 50%;">
-        <a class="navbar-brand" style="color:white;" href="#">Pasaydan Seva <br>Prakalp</a>
+
+      <!--Logo + Name of NGO-->
+      <div class="navbar-header" style="display:flex;align-items:center;">
+
+        <a class="navbar-brand" href="index.html" style="display:flex;align-items:center;">
+          <img src="images/logo11.jpg" height="60" alt="PSP logo" style="border-radius:50%;margin-right:10px;">
+          <span style="color:#fff;font-weight:bold;font-size:22px;font-family:'Quicksand',sans-serif;line-height:1.2;">
+            Pasaydan Seva<br>Prakalp</span>
+        </a>
       </div>
-      <div class="collapse navbar-collapse navbar-right" id="myNavbar">
+
+      <!--This div contains all your navigation links.-->
+      <div class="collapse navbar-collapse" id="myNavbar">
+        
         <ul class="nav navbar-nav navbar-right">
-          <li><a href="index.html" style="color:white;"><b>HOME</b></a></li>
-          <li><a href="aboutus.html" style="color:white;"><b>ABOUT US</b></a></li>
-          <li><a href="volunteers.html" style="color:white;"><b>VOLUNTEERS</b></a></li>
+          <!--Home, About Us, Volunteers link-->
+          <li><a href="index.html" style="color:#fff"><b>HOME</b></a></li>
+          <li><a href="aboutus.html" style="color:#fff"><b>ABOUT US</b></a></li>
+          <li><a href="volunteers.html" style="color:#fff"><b>VOLUNTEERS</b></a></li>
+
+          <!--Dropdown1- Gallery--> 
           <li class="dropdown">
-            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:white;"><b>GALLERY</b> <span class="caret"></span></a>
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:#fff"><b>GALLERY</b> 
+             <span class="caret"></span>
+            </a>
+            <!--Dropdown submenu-->
             <ul class="dropdown-menu">
               <li><a href="photos.html">PHOTOS</a></li>
               <li><a href="videos.html">VIDEOS</a></li>
             </ul>
           </li>
+
+          <!--Dropdown2 - Dropdown menu – What We Do?--> 
           <li class="dropdown">
-            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:white;"><b>WHAT WE DO?</b> <span class="caret"></span></a>
+            <a class="dropdown-toggle" data-toggle="dropdown" href="#" style="color:#fff"><b>WHAT WE DO?</b>
+               <span class="caret"></span>
+            </a>
+            <!--Dropdown submenu-->
             <ul class="dropdown-menu">
               <li><a href="events.html">EVENTS</a></li>
               <li><a href="projects.html">PROJECTS</a></li>
               <li><a href="corona.html">COVID-19</a></li>
             </ul>
           </li>
-          <li><a href="contactus.html" style="color:white;"><b>CONTACT US</b></a></li>
-          <li><a href="donation.html" style="color:white;"><b>DONATE</b></a></li>
+          
+          <!--Contact Us, Donate Link-->
+          <li><a href="contactus.html" style="color:#fff"><b>CONTACT US</b></a></li>
+          <li><a href="donation.html" style="color:#fff"><b>DONATE</b></a></li>
         </ul>
       </div>
     </div>
   </nav>
+ 
+  <!-- Hero Section-->
+  <header class="hero-x" style="margin-top:-90px;padding-top:190px;">
+  <div class="container">
+    <div class="hero-grid">
 
-  <!-- Hero Banner -->
-  <div class="hero">
-    <h1>Welcome to Pasaydan Seva Prakalp</h1>
-    <p>Empowering lives through education, health, environment, and community support.</p>
-    <a href="donation.html" class="btn btn-main">Donate Now</a>
-    <a href="volunteersForm.html" class="btn btn-main">Join Us</a>
-  </div>
+      <!-- Left: photos fade one after another -->
+      <div class="hero-slides" aria-hidden="true">
+        <img src="images/ngo2.jpg" alt="NGO Image1" width="1200" height="900">
+        <img src="images/ngo.jpg"   alt="NGO Image2" width="1200" height="900">
+        <img src="images/p6.jpg"   alt="NGO Image3" width="1200" height="900">
+        <img src="images/p8.jpg"    alt="NGO Image4" width="1200" height="900">
+      </div>
 
-  <!-- Icon Services -->
-  <div class="container text-center" style="margin-top: 50px;">
-    <h2 class="title">What We Do</h2>
-    <div class="row icon-section">
-      <div class="col-sm-4">
-        <i class="fa fa-child"></i>
-        <h4>Child Welfare</h4>
+      <!-- Right: text and buttons -->
+      <div class="hero-text">
+        <h1>Empowering lives through<br>
+          <span class="typed" data-words="Education|Healthcare|Agriculture|Women Empowerment|Environment"></span>
+        </h1>
+        <p class="lead">Pasaydan Seva Prakalp works with rural communities in Beed,
+          Maharashtra to create dignity, opportunity and hope.</p>
+        <a href="donation.html" class="btn-psp">Donate Now</a>
+        <a href="volunteers.html#volunteer-form" class="btn-psp outline">Become a Volunteer</a>
       </div>
-      <div class="col-sm-4">
-        <i class="fa fa-female"></i>
-        <h4>Women Empowerment</h4>
-      </div>
-      <div class="col-sm-4">
-        <i class="fa fa-tree"></i>
-        <h4>Environment</h4>
-      </div>
-    </div>
-    <div class="row icon-section" style="margin-top: 30px;">
-      <div class="col-sm-4">
-        <i class="fa fa-briefcase-medical"></i>
-        <h4>Health & Vaccination</h4>
-      </div>
-      <div class="col-sm-4">
-        <i class="fa fa-tractor"></i>
-        <h4>Agricultural Support</h4>
-      </div>
-      <div class="col-sm-4">
-        <i class="fa fa-graduation-cap"></i>
-        <h4>Rural Education</h4>
-      </div>
+
     </div>
   </div>
+</header>
+ 
+ 
+  <!-- What we do Section -->
+  <section class="section-x">
+    <div class="container">
+      <h2 class="title-x">What We Do?</h2>
+      <p class="sub-x">Six focus areas, one mission</p>
 
-  <!-- About Section -->
-  <div class="container" style="margin-top: 60px;">
-    <div class="row">
-      <div class="col-md-6">
-        <img src="images/ngo2.jpg" class="img-responsive" alt="About PSP">
+      <div class="row">
+        <!--Card 1-->
+        <div class="col-md-4 proj">
+          <div class="card-x text-center">
+            <i class="ic fa fa-child"></i>
+            <h4>Child Welfare</h4>
+            <p>School bags, uniforms and protection of children's rights.</p>
+          </div>
+        </div>
+
+        <!--Card 2-->
+        <div class="col-md-4 proj">
+          <div class="card-x text-center">
+            <i class="ic fa fa-female"></i>
+            <h4>Women Empowerment</h4>
+            <p>Training and financial awareness for women in rural families.</p>
+          </div>
+        </div>
+
+        <!--Card 3-->
+        <div class="col-md-4 proj">
+          <div class="card-x text-center">
+            <i class="ic fa fa-tree"></i>
+            <h4>Environment</h4>
+            <p>Wildlife education and community tree plantation drives.</p>
+          </div>
+        </div>
+
+        <!--Card 4-->
+        <div class="col-md-4 proj">
+          <div class="card-x text-center">
+            <i class="ic fa-solid fa-briefcase-medical"></i>
+            <h4>Health &amp; Vaccination</h4>
+            <p>Free check-up camps and polio and child immunisation drives.</p>
+          </div>
+        </div>
+
+        <!--Card 5-->
+        <div class="col-md-4 proj">
+          <div class="card-x text-center">
+            <i class="ic fa-solid fa-tractor"></i>
+            <h4>Agricultural Support</h4>
+            <p>Helping farmers learn about government schemes and grants.</p>
+          </div>
+        </div>
+
+        <!--Card 6-->
+        <div class="col-md-4 proj">
+          <div class="card-x text-center">
+            <i class="ic fa fa-graduation-cap"></i>
+            <h4>Rural Education</h4>
+            <p>Digital literacy under PMGDISHA and skills development.</p>
+          </div>
+        </div>
+
       </div>
-      <div class="col-md-6">
-        <h2>About Our NGO</h2>
-        <p>PASAYDAN SEVA PRAKALP is a dedicated trust working towards improving the lives of underprivileged children, women, and communities in rural areas. Our initiatives span agriculture, education, healthcare, environment, and skills development.</p>
-        <a href="aboutus.html" class="btn btn-default">Learn More</a>
+    </div>
+  </section>
+ 
+  <!-- About Section-->
+  <section class="section-x" style="background:var(--psp-card)">
+    <div class="container">
+      <div class="row" style="display:flex;flex-wrap:wrap;align-items:center;">
+
+        <!--Image column-->
+      <div class="col-md-6"><img src="images/ngo2.jpg" class="img-responsive" 
+        alt="PSP volunteers at work" loading="lazy" style="border-radius:14px">
       </div>
+
+      <!--Text column-->
+      <div class="col-md-6 about-text">
+        <h2 style="color:var(--psp-text)">About Our NGO</h2>
+        <p style="color:var(--psp-muted);font-size:17px;line-height:1.8">Pasaydan Seva Prakalp is a registered trust improving the lives of 
+          underprivileged children, women and farming communities in rural Maharashtra through education, healthcare, environment and skills programmes.</p>
+        <a href="aboutus.html" class="btn-psp" style="background:var(--psp-navy);color:#fff">Learn More</a>
+      </div>
+
     </div>
   </div>
+  </section>
 
-  <!-- Footer -->
-  <footer class="site-footer" style="margin-top: 60px; background-color: #2a2a72; color: white; padding: 30px 0;">
-    <div class="container text-center">
-      <img src="images/logo11.jpg" height="60" style="border-radius: 50%;">
-      <div style="margin-top: 20px;">
-        <a href="index.html" style="color: white; margin: 0 15px;">Home</a>
-        <a href="projects.html" style="color: white; margin: 0 15px;">Our Projects</a>
-        <a href="privacy.html" style="color: white; margin: 0 15px;">Privacy Policy</a>
-        <a href="volunteersForm.html" style="color: white; margin: 0 15px;">Join Us</a>
-        <a href="contactus.html" style="color: white; margin: 0 15px;">Contact Us</a>
+  <!--Footer-->
+  <footer class="psp-footer">
+    <div class="container">
+      <div class="row">
+
+        <!--There ar 4 main div-->
+        <!--Div 1-->
+        <div class="col-md-4 pf-col">
+          <a href="index.html" class="pf-brand">
+            <img src="images/logo11.jpg" alt="PSP logo">
+            <span>Pasaydan Seva<br>Prakalp</span>
+          </a>
+
+          <p class="pf-about">Empowering rural communities in Beed, Maharashtra through education, healthcare, 
+            agriculture and environment programmes.</p>
+
+          <div class="pf-social">
+            <a href="https://www.instagram.com/pasaydan_anath_ashram/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/Pasaydansevaprakalp/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.5v3.3h2.9V22h3.1z"/></svg>
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=919765335758" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.2-1.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.500-.7-2.400-1.300-3.400-2.900-.3-.4.3-.4.8-1.400.1-.2 0-.3 0-.5l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.7.8-1 1.600-1 2.600s.7 2 .8 2.100c.1.1 1.800 2.800 4.500 3.900 1.700.7 2.300.8 3.200.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200-.1-.1-.2-.2-.5-.3z"/></svg>
+            </a>
+          </div>
+        </div>
+ 
+        <!--Div 2-->
+        <div class="col-md-2 pf-col">
+          <h5>Explore</h5>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="projects.html">Our Projects</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="photos.html">Gallery</a></li>
+          </ul>
+        </div>
+ 
+        <!--Div 3-->
+        <div class="col-md-2 pf-col">
+          <h5>Get Involved</h5>
+          <ul>
+            <li><a href="donation.html">Donate</a></li>
+            <li><a href="volunteersForm.html">Join Us</a></li>
+            <li><a href="volunteers.html">Our Volunteers</a></li>
+          </ul>
+        </div>
+ 
+        <!--Div 4-->
+        <div class="col-md-4 pf-col">
+          <h5>Contact</h5>
+          <ul class="pf-contact">
+            <li>
+              <i class="fa fa-map-marker-alt"></i>
+              <span>Beed-Parli National Highway, Lakshiman Nagar, Tanda, Dhekan Moha, Maharashtra 431122</span>
+            </li>
+            <li>
+              <i class="fa fa-phone"></i>
+              <a href="tel:+919765335758">+91 97653 35758</a>
+            </li>
+            <li>
+              <i class="fa fa-envelope"></i>
+              <a href="mailto:pasaydanseva@gmail.com">pasaydanseva@gmail.com</a>
+            </li>
+          </ul>
+          
+          <a href="donation.html" class="pf-cta">Donate Now</i></a>
+        </div>
+
       </div>
-      <hr style="background-color: white;">
-      <p>&copy; 2025 PSP | All rights reserved</p>
+ 
+      <div class="pf-bottom">
+        <span>&copy; <span id="pf-year">2025</span> Pasaydan Seva Prakalp. All rights reserved.</span>
+      </div>
     </div>
+    
+    <script>
+      document.getElementById('pf-year').textContent = new Date().getFullYear();
+    </script>
   </footer>
-
-  <!-- Scripts -->
+ 
   <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
   <script src="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="js/enhancements.js" defer></script>
 </body>
-
 </html>

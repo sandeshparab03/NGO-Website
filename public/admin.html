@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Pasaydan Seva Prakalp</title>
+<style>
+  :root{--navy:#14284b;--bg:#f3f5f9;--card:#fff;--line:#e2e6ee;--text:#1d2433;--muted:#6b7487;--accent:#2f6fed;--err:#c0392b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);text-align:left}
+  [hidden]{display:none!important}
+  .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+  .login{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;width:100%;max-width:360px}
+  .login h1{font-size:1.25rem;margin-bottom:4px;padding:0;text-align:left}
+  .login p{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+  label{display:block;font-size:.85rem;margin:12px 0 4px}
+  input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit}
+  input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:10px 16px}
+  .primary{background:var(--navy);color:#fff;width:100%;margin-top:18px}
+  .primary:disabled{opacity:.6;cursor:wait}
+  .err{color:var(--err);font-size:.88rem;margin-top:12px;min-height:1.2em}
+  header.bar{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+  header.bar strong{font-size:1.05rem}
+  .ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:6px 12px}
+  main{max-width:1200px;margin:0 auto;padding:20px 16px 48px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{background:var(--card);border:1px solid var(--line);color:var(--text)}
+  .tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .count{opacity:.8;margin-left:4px}
+  .tablewrap{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+  th{background:#f8f9fc;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.long{max-width:280px;white-space:pre-wrap;word-break:break-word}
+  .empty{padding:28px;text-align:center;color:var(--muted)}
+  .tools{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .tools input{max-width:320px;flex:1 1 200px}
+  .tools .export{background:var(--card);border:1px solid var(--line);color:var(--text)}
+  tr.done td{opacity:.5}
+  tr.done td:last-child{opacity:1}
+  .mark{background:#fff;border:1px solid var(--line);color:var(--text);padding:4px 10px;font-size:.82rem;margin-right:6px}
+  .mark:hover{background:#f3f5f9}
+  .mark:disabled{opacity:.5;cursor:wait}
+  .hide-done{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:6px;margin:0}
+  .hide-done input{width:auto}
+  .del{background:#fff;border:1px solid #e3b5b0;color:var(--err);padding:4px 10px;font-size:.82rem}
+  .del:hover{background:#fdf0ee}
+  .del:disabled{opacity:.5;cursor:wait}
+  .shown{color:var(--muted);font-size:.85rem}
+  .note{color:var(--muted);font-size:.82rem;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- Login screen (shown when not logged in) -->
+<div class="login-wrap" id="loginView" hidden>
+  <form class="login" id="loginForm" autocomplete="on">
+    <h1>Admin login</h1>
+    <p>Pasaydan Seva Prakalp</p>
+    <label for="u">Username</label>
+    <input id="u" name="username" autocomplete="username" required>
+    <label for="p">Password</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button class="primary" id="loginBtn" type="submit">Log in</button>
+    <div class="err" id="loginErr" role="alert"></div>
+  </form>
+</div>
+
+<!-- Dashboard (shown after login) -->
+<div id="dash" hidden>
+  <header class="bar">
+    <strong>PSP Admin</strong>
+    <button class="ghost" id="logoutBtn" type="button">Log out</button>
+  </header>
+  <main>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tabV" aria-selected="true" type="button">Volunteers<span class="count" id="cV"></span></button>
+      <button class="tab" role="tab" id="tabC" aria-selected="false" type="button">Messages<span class="count" id="cC"></span></button>
+    </div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search name, email, phone, text..." aria-label="Search">
+      <button class="export" id="exportBtn" type="button">Download CSV</button>
+      <label class="hide-done"><input type="checkbox" id="hideDone"> Hide handled</label>
+      <span class="shown" id="shown"></span>
+    </div>
+    <div class="tablewrap" id="tableBox"></div>
+    <p class="note">Newest first. Showing up to 500 rows.</p>
+  </main>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { tab: 'volunteers', q: '', hideDone: false, data: { volunteers: null, contacts: null } };
+
+  var COLS = {
+    volunteers: [
+      ['Date', function (r) { return fmt(r.created_at); }],
+      ['Name', function (r) { return r.name; }],
+      ['Phone', function (r) { return r.number; }],
+      ['Email', function (r) { return r.email; }],
+      ['Address', function (r) { return r.address; }],
+      ['Skills', function (r) { return r.skills; }, true],
+      ['About', function (r) { return r.about; }, true],
+      ['Availability', function (r) { return r.message; }, true],
+      ['Status', function (r) { return r.handled ? 'Handled' : 'Pending'; }]
+    ],
+    contacts: [
+      ['Date', function (r) { return fmt(r.created_at); }],
+      ['Name', function (r) { return r.first_name + ' ' + r.last_name; }],
+      ['Phone', function (r) { return r.number; }],
+      ['Email', function (r) { return r.email; }],
+      ['Message', function (r) { return r.message; }, true],
+      ['Status', function (r) { return r.handled ? 'Handled' : 'Pending'; }]
+    ]
+  };
+
+  function fmt(s) {
+    var d = new Date(s);
+    return isNaN(d) ? '' : d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  function show(loggedIn) {
+    $('loginView').hidden = loggedIn;
+    $('dash').hidden = !loggedIn;
+  }
+
+  async function api(path, opts) {
+    var res = await fetch(path, Object.assign({ credentials: 'same-origin' }, opts));
+    var body = null;
+    try { body = await res.json(); } catch (e) {}
+    if (res.status === 401 && path !== '/api/admin/login') { show(false); throw new Error('Please log in.'); }
+    if (!res.ok) throw new Error((body && body.message) || 'Request failed.');
+    return body;
+  }
+
+  // Rows of the current tab that match the search box (any column, case-insensitive)
+  function visibleRows() {
+    var rows = state.data[state.tab] || [], q = state.q.trim().toLowerCase();
+    if (state.hideDone) rows = rows.filter(function (r) { return !r.handled; });
+    if (!q) return rows;
+    var cols = COLS[state.tab];
+    return rows.filter(function (r) {
+      return cols.some(function (c) { return String(c[1](r) || '').toLowerCase().indexOf(q) !== -1; });
+    });
+  }
+
+  // Build the table with textContent only, so submitted text can never run as HTML.
+  function render() {
+    var all = state.data[state.tab], box = $('tableBox');
+    box.textContent = '';
+    $('shown').textContent = '';
+    if (!all) { box.innerHTML = '<div class="empty">Loading...</div>'; return; }
+    if (!all.length) { box.innerHTML = '<div class="empty">Nothing here yet.</div>'; return; }
+    var rows = visibleRows();
+    $('shown').textContent = (state.q.trim() || state.hideDone) ? rows.length + ' of ' + all.length + ' shown' : '';
+    if (!rows.length) { box.innerHTML = '<div class="empty">No matches.</div>'; return; }
+    var cols = COLS[state.tab];
+    var t = document.createElement('table'), head = t.createTHead().insertRow();
+    cols.forEach(function (c) { var th = document.createElement('th'); th.textContent = c[0]; head.appendChild(th); });
+    head.appendChild(document.createElement('th'));   // empty header for the Delete column
+    var body = t.createTBody();
+    rows.forEach(function (r) {
+      var tr = body.insertRow();
+      if (r.handled) tr.className = 'done';
+      cols.forEach(function (c) {
+        var td = tr.insertCell();
+        if (c[2]) td.className = 'long';
+        td.textContent = c[1](r) || '';
+      });
+      var act = tr.insertCell(), mk = document.createElement('button'), btn = document.createElement('button');
+      mk.type = 'button'; mk.className = 'mark'; mk.textContent = r.handled ? 'Undo' : 'Mark handled';
+      mk.onclick = function () { toggleRow(r, mk); };
+      act.appendChild(mk);
+      btn.type = 'button'; btn.className = 'del'; btn.textContent = 'Delete';
+      btn.onclick = function () { removeRow(r, btn); };
+      act.appendChild(btn);
+    });
+    box.appendChild(t);
+  }
+
+  // Flip the handled flag on the server, then update the row on the page
+  async function toggleRow(r, btn) {
+    var next = !r.handled;
+    btn.disabled = true;
+    try {
+      await api('/api/admin/' + state.tab + '/' + r.id, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ handled: next })
+      });
+      r.handled = next ? 1 : 0;
+      render();
+    } catch (e) { btn.disabled = false; alert(e.message); }
+  }
+
+  // Ask first, then delete on the server, then drop the row from the page
+  async function removeRow(r, btn) {
+    var who = state.tab === 'volunteers' ? r.name : r.first_name + ' ' + r.last_name;
+    if (!confirm('Delete the entry from ' + who + '? This cannot be undone.')) return;
+    btn.disabled = true;
+    try {
+      await api('/api/admin/' + state.tab + '/' + r.id, { method: 'DELETE' });
+      var list = state.data[state.tab];
+      list.splice(list.indexOf(r), 1);
+      $(state.tab === 'volunteers' ? 'cV' : 'cC').textContent = '(' + list.length + ')';
+      render();
+    } catch (e) { btn.disabled = false; alert(e.message); }
+  }
+
+  async function load(which) {
+    try {
+      state.data[which] = await api('/api/admin/' + which);
+      $(which === 'volunteers' ? 'cV' : 'cC').textContent = '(' + state.data[which].length + ')';
+    } catch (e) { state.data[which] = []; }
+    if (state.tab === which) render();
+  }
+
+  // CSV: quote every cell; a leading = + - @ is prefixed with ' so Excel can't run it as a formula
+  function csvCell(v) {
+    v = String(v == null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    return '"' + v.replace(/"/g, '""') + '"';
+  }
+  function exportCsv() {
+    var rows = visibleRows(), cols = COLS[state.tab];
+    if (!rows.length) return;
+    var lines = [cols.map(function (c) { return csvCell(c[0]); }).join(',')];
+    rows.forEach(function (r) { lines.push(cols.map(function (c) { return csvCell(c[1](r)); }).join(',')); });
+    var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'psp-' + state.tab + '-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  function setTab(name) {
+    state.tab = name;
+    state.q = ''; $('q').value = '';
+    $('tabV').setAttribute('aria-selected', name === 'volunteers');
+    $('tabC').setAttribute('aria-selected', name === 'contacts');
+    render();
+  }
+
+  async function start() {
+    show(true);
+    state.data = { volunteers: null, contacts: null };
+    render();
+    load('volunteers'); load('contacts');
+  }
+
+  $('q').addEventListener('input', function () { state.q = this.value; render(); });
+  $('hideDone').addEventListener('change', function () { state.hideDone = this.checked; render(); });
+  $('exportBtn').onclick = exportCsv;
+  $('tabV').onclick = function () { setTab('volunteers'); };
+  $('tabC').onclick = function () { setTab('contacts'); };
+
+  $('loginForm').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var btn = $('loginBtn'), err = $('loginErr');
+    err.textContent = ''; btn.disabled = true;
+    try {
+      await api('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: $('u').value, password: $('p').value })
+      });
+      $('p').value = '';
+      start();
+    } catch (ex) { err.textContent = ex.message; }
+    btn.disabled = false;
+  });
+
+  $('logoutBtn').onclick = async function () {
+    try { await api('/api/admin/logout', { method: 'POST' }); } catch (e) {}
+    state.data = { volunteers: null, contacts: null };
+    show(false);
+  };
+
+  // On load: are we already logged in?
+  api('/api/admin/me').then(start).catch(function () { show(false); });
+})();
+</script>
+</body>
+</html>
