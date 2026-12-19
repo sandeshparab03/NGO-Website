@@ -147,6 +147,38 @@ Open `http://localhost:3000` for the site and `http://localhost:3000/admin.html`
  
 - The donation page shows **sample bank details for demonstration only**. No payment gateway is integrated.
 - `allowPublicKeyRetrieval: true` in `models/db.js` is for local development. Use TLS (`ssl` option) with a hosted MySQL server.
+
+Website Screenshots
+
+1. Home Page
+
+
+
+2. About Us
+
+
+
+3. What We Do
+
+
+
+4. Our Events
+
+
+
+5. Our Volunteers
+
+
+
+6. Photo Gallery
+
+
+
+7. Donation Page
+
+
+
+8. Volunteer Application Form
  
 ## Author
  
