@@ -150,35 +150,41 @@ Open `http://localhost:3000` for the site and `http://localhost:3000/admin.html`
 
 Website Screenshots
 
-1. Home Page
+1. Home_Page
 
 
 
-2. About Us
+2. About_Us
 
 
 
-3. What We Do
+3. What_We_Do
 
 
 
-4. Our Events
+4. Our_Events
 
 
 
-5. Our Volunteers
+5. Our_Volunteers
 
 
 
-6. Photo Gallery
+6. Photo_Gallery
 
 
 
-7. Donation Page
+7. Video_Gallery
 
 
 
-8. Volunteer Application Form
+8. Donation_Page
+
+
+
+9. Volunteer_Application_Form
+
+
  
 ## Author
  
